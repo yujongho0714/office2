@@ -45,7 +45,7 @@ mark{background:var(--y);color:var(--k);padding:0 1px}
 .mt input{width:100%;height:40px;border:1.5px solid var(--k);padding:0 6px;font-size:15px;background:#fff;color:#101418;border-radius:0}
 .mt .use{font-weight:800}.mt .bad{color:var(--ng);font-weight:800}
 
-#wh_t,#rc_t,#ca_t,#bu_t,#ex_t{min-width:600px}#wh_t td input,#rc_t td input,#ca_t td input,#bu_t td input{min-width:84px}
+#rq_q,#rq_log,#wh_t,#rc_t,#ca_t,#bu_t,#ex_t{min-width:600px}#wh_t td input,#rc_t td input,#ca_t td input,#bu_t td input{min-width:84px}
 #printbox{display:none}
 .pv{font-family:Pretendard,system-ui,sans-serif;color:#000;padding:10mm 8mm}.pv h2{text-align:center;letter-spacing:.5em;font-size:26px;margin:0 0 18px}
 .pvtop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-size:14px;line-height:1.7;margin-bottom:14px}
@@ -507,6 +507,39 @@ details{margin-top:20px;border-top:1px solid var(--line);padding-top:10px}summar
 <p class="muted">계산식: 미납액 × 연체요율 × 연체일수 ÷ 365 (원 미만 버림). 연체일수는 납기일 다음 날부터 계산 기준일까지입니다. 법무부 집합건물 표준관리규약 별표 11은 1년까지 연 12%, 1년 넘는 기간 연 15%를 일할 계산하도록 정하고 있습니다(예: 30만원 160일 연체 시 15,780원). 실제 요율은 센트럴타워 관리규약을 따르세요. 관리비 프로그램이 계산한 연체료와 다르면 규약 요율부터 맞춰 보세요.</p>
 </div>
 </section>
+<!-- 품의서 -->
+<section class="view" id="v-req">
+<div class="hd"><div class="w"><h1>품의서</h1><p>돈을 쓰기 전에 받는 승인 문서입니다. 견적을 비교하고 예산 잔액을 확인한 뒤, 승인되면 지출결의서로 넘깁니다.</p></div></div>
+<div class="w pane"><div class="two">
+<div>
+<div class="fg">
+<div><label class="l" for="rq_no">품의 번호</label><input class="f" id="rq_no" placeholder="자동"></div>
+<div><label class="l" for="rq_d">품의일</label><input class="f" id="rq_d" type="date"></div>
+<div class="full"><label class="l" for="rq_t">건명</label><input class="f" id="rq_t" placeholder="예: 지하주차장 배수펌프 교체"></div>
+<div class="full"><label class="l" for="rq_why">사유 (왜 필요한지)</label><textarea class="f" id="rq_why" rows="3" placeholder="예: 2번 펌프 모터 소손으로 우천 시 침수 우려"></textarea></div>
+<div class="full"><label class="l" for="rq_acc">계정과목</label><select class="f" id="rq_acc"></select></div>
+<div><label class="l" for="rq_bud">예산 항목 (예산 집행 화면)</label><select class="f" id="rq_bud"></select></div>
+<div><label class="l" for="rq_when">집행 예정일</label><input class="f" id="rq_when" type="date"></div>
+<div class="full"><label class="l">과세 여부</label><div class="seg" id="rq_tax"><button data-k="t" aria-pressed="true">과세 (부가세 10%)</button><button data-k="f" aria-pressed="false">면세</button></div></div>
+</div>
+<label class="l" style="margin-top:14px">견적 비교 (선정할 업체를 누르세요)</label>
+<div style="overflow-x:auto"><table class="mt" id="rq_q"><thead><tr><th>선정</th><th>업체</th><th>사업자번호</th><th>공급가액</th><th>합계</th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="acts"><button class="btn" id="rq_add">+ 견적 추가</button></div>
+<div class="full" id="rq_whyw" style="display:none"><label class="l" for="rq_pick">최저가가 아닌 업체를 고른 이유</label><input class="f" id="rq_pick" placeholder="예: 기존 설비 제조사 A/S 보증"></div>
+<div class="fg"><div class="full"><label class="l" for="rq_sign">결재란 (쉼표로 구분)</label><input class="f" id="rq_sign"></div></div>
+<div id="rq_alert"></div>
+</div>
+<div>
+<label class="l">미리보기</label>
+<div class="box" id="rq_box"></div>
+<div class="acts"><button class="btn p" id="rq_save">대장에 저장</button><button class="btn" id="rq_print">인쇄</button><button class="btn" id="rq_copy">문구 복사</button><button class="btn" id="rq_toex">지출결의서로 넘기기</button><button class="btn" id="rq_new">새로 쓰기</button></div>
+<label class="l" style="margin-top:22px">품의 대장 <span class="muted" id="rq_cnt"></span></label>
+<div style="overflow-x:auto"><table class="mt" id="rq_log"><thead><tr><th>번호</th><th>품의일</th><th>건명</th><th>선정 업체</th><th>합계</th><th>상태</th><th></th></tr></thead><tbody></tbody></table></div>
+<p class="muted" id="rq_note"></p>
+</div>
+</div></div>
+</section>
+
 <!-- 지출결의서 -->
 <section class="view" id="v-exp">
 <div class="hd"><div class="w"><h1>지출결의서</h1><p>결의서를 써서 인쇄하고, 대장에 쌓아 둡니다. 금액은 한글로도 적어 줍니다.</p></div></div>
@@ -758,7 +791,7 @@ function copy(t,m){const done=()=>say(m||'복사했습니다');if(legacyCopy(t))
 function segSet(el,btn){el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))}
 
 /* 탭 전환 */
-const CAT={biz:[['search','업종 검색'],['consult','입주 상담']],ten:[['tenants','입주사 명부']],doc:[['notice','공지문'],['dun','미납 독촉'],['moveout','퇴거 정산']],cal:[['tax','세무 일정'],['checks','점검·계약']],fee:[['fee','예상 관리비'],['late','연체료']],hr:[['pay','급여·4대보험'],['sev','퇴직금'],['mfee','위원 수당 세금']],books:[['exp','지출결의서'],['rec','통장 대사'],['cash','소액현금'],['bud','예산 집행'],['wht','원천세 집계']],photo:[['photo','사진으로 만들기']]};
+const CAT={biz:[['search','업종 검색'],['consult','입주 상담']],ten:[['tenants','입주사 명부']],doc:[['notice','공지문'],['dun','미납 독촉'],['moveout','퇴거 정산']],cal:[['tax','세무 일정'],['checks','점검·계약']],fee:[['fee','예상 관리비'],['late','연체료']],hr:[['pay','급여·4대보험'],['sev','퇴직금'],['mfee','위원 수당 세금']],books:[['req','품의서'],['exp','지출결의서'],['rec','통장 대사'],['cash','소액현금'],['bud','예산 집행'],['wht','원천세 집계']],photo:[['photo','사진으로 만들기']]};
 const V2C={};for(const c in CAT)CAT[c].forEach(([v])=>V2C[v]=c);
 const lastSub=ld('kic-sub',{});
 function show(v){
@@ -1243,7 +1276,7 @@ ltDraw();
 
 
 }
-const BOOKCFG={"key": "kic", "org": "평택지제 센트럴타워 관리사무소", "sign": "담당,관리소장,관리인", "accounts": ["# 관리비", "인건비", "제사무비", "제세공과금", "피복비·교육훈련비", "청소비", "경비비", "소독비", "승강기유지비", "수선유지비", "위탁관리수수료", "관리용품 구입비", "# 사용료 등", "공용 전기료", "공용 수도료", "건물 보험료", "관리위원회 운영비", "관리단집회 경비", "# 그 밖", "수선적립금 사용", "관리비예치금 반환", "그 밖의 지출"], "cashMax": 100000, "budItems": ["인건비", "제사무비", "청소비", "경비비", "소독비", "승강기유지비", "수선유지비", "위탁관리수수료", "건물 보험료", "관리위원회 운영비"], "expNote": "결재 단계와 기준 금액은 건물 관리규약을 따르세요. 전유부분 50개 이상 집합건물의 관리인은 회계장부를 작성하고 5년간 보관해야 합니다(집합건물법 제26조의2). 소액현금 경고 기준 10만원은 도구 기본값입니다.", "budNote": "예산 편성과 변경 절차는 관리규약(관리단집회·관리위원회 결의)을 따릅니다.", "budOver": "초과 집행 전에 관리규약에 정한 절차로 예산 변경 승인을 받으세요."};
+const BOOKCFG={"key": "kic", "org": "평택지제 센트럴타워 관리사무소", "sign": "담당,관리소장,관리인", "accounts": ["# 관리비", "인건비", "제사무비", "제세공과금", "피복비·교육훈련비", "청소비", "경비비", "소독비", "승강기유지비", "수선유지비", "위탁관리수수료", "관리용품 구입비", "# 사용료 등", "공용 전기료", "공용 수도료", "건물 보험료", "관리위원회 운영비", "관리단집회 경비", "# 그 밖", "수선적립금 사용", "관리비예치금 반환", "그 밖의 지출"], "cashMax": 100000, "budItems": ["인건비", "제사무비", "청소비", "경비비", "소독비", "승강기유지비", "수선유지비", "위탁관리수수료", "건물 보험료", "관리위원회 운영비"], "expNote": "결재 단계와 기준 금액은 건물 관리규약을 따르세요. 전유부분 50개 이상 집합건물의 관리인은 회계장부를 작성하고 5년간 보관해야 합니다(집합건물법 제26조의2). 소액현금 경고 기준 10만원은 도구 기본값입니다.", "budNote": "예산 편성과 변경 절차는 관리규약(관리단집회·관리위원회 결의)을 따릅니다.", "budOver": "초과 집행 전에 관리규약에 정한 절차로 예산 변경 승인을 받으세요.", "reqNote": "품의는 집행 전에 받는 승인입니다. 결재 단계와 금액 기준은 건물 관리규약을 따르세요. 큰 공사는 관리위원회 의결이 필요한지 규약을 확인하세요."};
 /* 장부: 지출결의서 · 통장 대사 · 소액현금 · 예산 집행 · 원천세 */
 {
 const C=BOOKCFG,K=s=>C.key+'-bk-'+s;
@@ -1322,6 +1355,65 @@ $('ex_print').onclick=()=>{const o=exGet(),a=exAmt(o),sg=o.sign.split(',').map(s
   <tr><th>증빙</th><td>${esc(o.ev)}</td><th>지급 방법</th><td>${esc(o.pay)}${o.pd?' / '+esc(kd(o.pd)):''}</td></tr><tr><th>입금 계좌</th><td colspan="3">${esc(o.bank)}</td></tr></table><p class="pvf">위 금액을 지출하고자 하오니 결재하여 주시기 바랍니다.</p></div>`;
   document.body.classList.add('printing');setTimeout(()=>{try{window.print()}catch(_){}setTimeout(()=>document.body.classList.remove('printing'),500)},50)};
 exPut(ED);exDraw();exDrawLog();
+
+/* ===== 품의서 ===== */
+$('rq_acc').innerHTML=$('ex_acc').innerHTML;
+$('rq_note').textContent=C.reqNote;
+let RQ=ld(K('reqlog'),[]),RD=ld(K('reqdraft'),{});
+const RQF=['no','d','t','why','acc','bud','when','pick','sign'];
+const rqNext=()=>{const y=(($('rq_d').value||ymd(t0())).slice(0,4));const n=RQ.filter(e=>(e.no||'').startsWith('품'+y+'-')).map(e=>+e.no.split('-')[1]||0);return '품'+y+'-'+String((n.length?Math.max(...n):0)+1).padStart(3,'0')};
+let RQQ=RD.q||[{v:'',bn:'',s:''},{v:'',bn:'',s:''}],RSEL=RD.sel??-1;
+const rqTot=s=>segVal('rq_tax')==='f'?num(s):num(s)+fl(num(s)*0.1);
+function rqBudOpts(){const B=ld(K('bud'),{rows:[]});const cur=$('rq_bud').value||RD.bud||'';$('rq_bud').innerHTML='<option value="">(선택 안 함)</option>'+B.rows.filter(r=>r.n).map(r=>`<option${r.n===cur?' selected':''}>${esc(r.n)}</option>`).join('')}
+function rqGet(){const o={};RQF.forEach(k=>o[k]=$('rq_'+k).value);o.tax=segVal('rq_tax');o.q=RQQ;o.sel=RSEL;return o}
+function rqPut(o){RQF.forEach(k=>$('rq_'+k).value=o[k]??'');segSet('rq_tax',o.tax||'t');RQQ=o.q&&o.q.length?JSON.parse(JSON.stringify(o.q)):[{v:'',bn:'',s:''},{v:'',bn:'',s:''}];RSEL=o.sel??-1;rqBudOpts();if(o.bud)$('rq_bud').value=o.bud;if(!$('rq_sign').value)$('rq_sign').value=C.reqSign||C.sign;if(!$('rq_d').value)$('rq_d').value=ymd(t0())}
+function rqDrawQ(){$('rq_q').tBodies[0].innerHTML=RQQ.map((q,i)=>`<tr data-i="${i}"${i===RSEL?' style="background:var(--y)"':''}><td><button class="btn" data-pick style="min-height:36px;padding:0 10px">${i===RSEL?'선정':'고르기'}</button></td><td><input data-f="v" value="${esc(q.v)}"></td><td><input data-f="bn" inputmode="numeric" value="${esc(q.bn)}"></td><td><input data-f="s" inputmode="numeric" value="${esc(q.s)}"></td><td class="use" data-tot></td><td>${delBtn}</td></tr>`).join('')}
+function rqDraw(){
+  const o=rqGet();sv(K('reqdraft'),o);
+  [...$('rq_q').tBodies[0].rows].forEach((tr,i)=>{const q=RQQ[i];if(q)tr.querySelector('[data-tot]').textContent=num(q.s)?cm(rqTot(q.s)):''});
+  const valid=RQQ.map((q,i)=>({i,s:num(q.s)})).filter(x=>x.s>0),low=valid.length?valid.reduce((a,b)=>b.s<a.s?b:a):null;
+  const sel=RQQ[RSEL],sup=sel?num(sel.s):0,tot=sel?rqTot(sel.s):0,al=[];
+  $('rq_whyw').style.display=sel&&low&&RSEL!==low.i?'block':'none';
+  if(!sel&&valid.length)al.push('<div class="okm">견적표에서 선정할 업체의 [고르기]를 누르세요.</div>');
+  if(sel&&low&&RSEL!==low.i&&!o.pick)al.push(`<div class="alert">최저가(${esc(RQQ[low.i].v||'다른 업체')}, 공급가액 ${cm(low.s)}원)가 아닌 업체를 골랐습니다. 고른 이유를 적어 두세요.</div>`);
+  RQQ.forEach(q=>{if(q.bn&&!bizOk(q.bn))al.push(`<div class="alert">${esc(q.v||'업체')} 사업자번호 검증 숫자가 맞지 않습니다.</div>`)});
+  if(C.key==='apt'&&sup){if(sup>5000000)al.push('<div class="alert"><b>경쟁입찰 대상입니다.</b> 공급가액이 500만원을 넘어 사업자 선정지침상 수의계약을 할 수 없습니다. 견적 비교만으로 업체를 정하면 안 되고, K-apt 전자입찰로 선정해야 합니다. 계산 탭의 계약 방식 화면에서 공고 기한을 확인하세요.</div>');
+    else if(valid.length<2)al.push('<div class="alert">500만원 이하 수의계약은 현행 지침상 견적서 2곳 이상이 필요합니다.</div>');}
+  if(C.key!=='apt'&&sup&&valid.length<2)al.push('<div class="okm">견적을 2곳 이상 받아 두면 관리위원회 보고와 감사 때 설명이 쉽습니다.</div>');
+  let bud='';
+  if(o.bud){const B=ld(K('bud'),{rows:[]}),r=B.rows.find(x=>x.n===o.bud);if(r){const left=num(r.b)-num(r.u);bud=row('예산 잔액 ('+esc(o.bud)+')',cm(left)+'원')+row('집행 후 잔액',cm(left-tot)+'원');if(tot>left)al.push(`<div class="alert">이 금액을 쓰면 '${esc(o.bud)}' 예산을 ${cm(tot-left)}원 넘습니다. ${esc(C.budOver)}</div>`)}}
+  $('rq_alert').innerHTML=al.join('');
+  $('rq_box').innerHTML=row('품의 번호',esc(o.no||rqNext()))+row('품의일',o.d?kd(o.d):'-')+row('건명',esc(o.t||'-'))+row('계정과목',esc(o.acc))+row('선정 업체',esc(sel?.v||'-'))+row('공급가액',cm(sup)+'원')+row('합계',cm(tot)+'원','tot')+row('한글 금액','금 '+hangul(tot)+'원정')+row('견적',valid.length+'곳'+(low?' (최저 '+cm(low.s)+'원)':''))+bud+row('집행 예정일',o.when?kd(o.when):'-');
+}
+RQF.forEach(k=>$('rq_'+k).addEventListener('input',rqDraw));$('rq_acc').addEventListener('change',rqDraw);$('rq_bud').addEventListener('change',rqDraw);segOn('rq_tax',rqDraw);
+$('rq_q').addEventListener('input',e=>{const tr=e.target.closest('tr');const f=e.target.dataset.f;if(tr&&f){RQQ[+tr.dataset.i][f]=e.target.value;rqDraw()}});
+$('rq_q').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const i=+tr.dataset.i;
+  if(e.target.closest('[data-pick]')){RSEL=RSEL===i?-1:i;rqDrawQ();rqDraw();return}
+  if(e.target.closest('[data-del]')){RQQ.splice(i,1);if(RSEL===i)RSEL=-1;else if(RSEL>i)RSEL--;rqDrawQ();rqDraw()}});
+$('rq_add').onclick=()=>{RQQ.push({v:'',bn:'',s:''});rqDrawQ();rqDraw()};
+$('rq_bud').addEventListener('focus',rqBudOpts);
+function rqDrawLog(){
+  $('rq_cnt').textContent=RQ.length?`(${RQ.length}건)`:'';
+  $('rq_log').tBodies[0].innerHTML=RQ.slice().reverse().map(e=>{const s=e.q[e.sel];return `<tr data-no="${esc(e.no)}"><td><a href="#" data-open>${esc(e.no)}</a></td><td>${esc(e.d)}</td><td>${esc(e.t)}</td><td>${esc(s?.v||'-')}</td><td class="use">${s?cm(e.tax==='f'?num(s.s):num(s.s)+fl(num(s.s)*0.1)):'-'}</td><td><button class="btn" data-st style="min-height:36px;padding:0 10px">${esc(e.st||'결재 대기')}</button></td><td>${delBtn}</td></tr>`}).join('')||'<tr><td colspan="7" class="muted">아직 없습니다.</td></tr>';
+}
+$('rq_save').onclick=()=>{const o=rqGet();if(!o.t){say('건명을 넣으세요');return}if(!o.no)o.no=rqNext();const i=RQ.findIndex(e=>e.no===o.no);o.st=i>=0?RQ[i].st:'결재 대기';if(i>=0)RQ[i]=o;else RQ.push(o);sv(K('reqlog'),RQ);$('rq_no').value=o.no;rqDraw();rqDrawLog();say(i>=0?'대장의 같은 번호를 고쳤습니다':'대장에 저장했습니다')};
+$('rq_new').onclick=()=>{rqPut({sign:$('rq_sign').value});$('rq_no').value='';rqDrawQ();rqDraw();say('새 품의서를 씁니다')};
+$('rq_log').addEventListener('click',e=>{const tr=e.target.closest('tr[data-no]');if(!tr)return;const no=tr.dataset.no,i=RQ.findIndex(x=>x.no===no);
+  if(e.target.closest('[data-open]')){e.preventDefault();rqPut(RQ[i]);rqDrawQ();rqDraw();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(e.target.closest('[data-st]')){const S=['결재 대기','승인','반려','집행 완료'];RQ[i].st=S[(S.indexOf(RQ[i].st||'결재 대기')+1)%S.length];sv(K('reqlog'),RQ);rqDrawLog();return}
+  if(e.target.closest('[data-del]')){const old=RQ.splice(i,1)[0];sv(K('reqlog'),RQ);rqDrawLog();say('지웠습니다',()=>{RQ.splice(i,0,old);sv(K('reqlog'),RQ);rqDrawLog()})}});
+const rqText=o=>{const s=o.q[o.sel],sup=s?num(s.s):0,tot=s?(o.tax==='f'?sup:sup+fl(sup*0.1)):0;return `[품의서] ${o.no||rqNext()}\n품의일: ${o.d}\n건명: ${o.t}\n사유: ${o.why}\n계정과목: ${o.acc}${o.bud?' / 예산 항목: '+o.bud:''}\n견적: ${o.q.filter(q=>num(q.s)).map(q=>`${q.v} ${cm(num(q.s))}원`).join(', ')}\n선정 업체: ${s?.v||'-'}${o.pick?' (사유: '+o.pick+')':''}\n금액: 공급가액 ${cm(sup)}원 / 합계 ${cm(tot)}원 (금 ${hangul(tot)}원정)\n집행 예정일: ${o.when||'-'}`};
+$('rq_copy').onclick=()=>copy(rqText(rqGet()),'복사했습니다');
+$('rq_print').onclick=()=>{const o=rqGet(),s=o.q[o.sel],sup=s?num(s.s):0,tot=s?rqTot(s.s):0,sg=o.sign.split(',').map(x=>x.trim()).filter(Boolean);
+  $('printbox').innerHTML=`<div class="pv"><h2>품 의 서</h2><div class="pvtop"><div>${esc(C.org)}<br>품의 번호: ${esc(o.no||rqNext())}<br>품의일: ${esc(o.d?kd(o.d):'')}</div><table class="pvs"><tr>${sg.map(x=>`<th>${esc(x)}</th>`).join('')}</tr><tr>${sg.map(()=>'<td></td>').join('')}</tr></table></div>
+  <table class="pvt"><tr><th>건명</th><td colspan="3">${esc(o.t)}</td></tr><tr><th>사유</th><td colspan="3" style="white-space:pre-wrap">${esc(o.why)}</td></tr><tr><th>계정과목</th><td>${esc(o.acc)}</td><th>예산 항목</th><td>${esc(o.bud)}</td></tr>
+  <tr><th>소요 금액</th><td colspan="3"><b>금 ${hangul(tot)}원정</b> (₩${cm(tot)}, 공급가액 ${cm(sup)}원)</td></tr>
+  <tr><th>견적 비교</th><td colspan="3">${o.q.filter(q=>num(q.s)).map((q,i)=>`${esc(q.v)}: 공급가액 ${cm(num(q.s))}원${q===s?' <b>(선정)</b>':''}`).join('<br>')}</td></tr>
+  ${o.pick?`<tr><th>선정 사유</th><td colspan="3">${esc(o.pick)}</td></tr>`:''}<tr><th>집행 예정일</th><td colspan="3">${esc(o.when?kd(o.when):'')}</td></tr></table><p class="pvf">위와 같이 품의하오니 결재하여 주시기 바랍니다.</p></div>`;
+  document.body.classList.add('printing');setTimeout(()=>{try{window.print()}catch(_){}setTimeout(()=>document.body.classList.remove('printing'),500)},50)};
+$('rq_toex').onclick=()=>{const o=rqGet(),s=o.q[o.sel];if(!s){say('먼저 선정 업체를 고르세요');return}
+  exPut({d:ymd(t0()),acc:o.acc,sum:o.t+(o.no?' (품의 '+o.no+')':''),v:s.v,bn:s.bn,sup:s.s,vat:o.tax==='f'?'0':'',ev:o.tax==='f'?'계산서':'세금계산서',pay:'계좌이체',pd:o.when,sign:$('ex_sign').value});$('ex_no').value='';exDraw();location.hash='exp';say('지출결의서에 옮겼습니다. 저장을 누르세요')};
+rqPut(RD);rqDrawQ();rqDraw();rqDrawLog();
 
 /* ===== 통장 대사 ===== */
 const RT=[['bi','통장에만 있는 입금 (이자 등)','장부 +'],['bo','통장에만 있는 출금 (수수료·자동이체)','장부 −'],['li','장부에만 있는 입금 (은행 미반영)','통장 +'],['lo','장부에만 있는 출금 (미인출·이체 예약)','통장 −']];
