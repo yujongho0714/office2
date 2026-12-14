@@ -54,6 +54,56 @@ mark{background:var(--y);color:var(--k);padding:0 1px}
 .pvt{width:100%;border-collapse:collapse;font-size:14px}.pvt th,.pvt td{border:1px solid #000;padding:9px 10px;text-align:left}.pvt th{background:#eee;width:24mm;white-space:nowrap}
 .pvf{margin-top:18px;font-size:14px}
 @media print{body.printing>*:not(#printbox){display:none!important}body.printing #printbox{display:block!important}@page{size:A4;margin:12mm}}
+#tabs{display:none!important}
+.brand{align-items:center!important}
+.hm-back{display:inline-flex;align-items:center;gap:2px;height:32px;padding:0 10px 0 6px;border:1.5px solid var(--y);background:transparent;color:var(--y);font-weight:800;font-size:14px;cursor:pointer;flex:none}
+.hm-back:active{transform:translateY(1px)}
+body.at-home .hm-back{display:none}
+.hm-ttl{margin-left:auto;color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
+body.at-home .sub{display:none}
+.hm{padding-top:14px!important}
+.hm-hero{background:#101418;color:#fff;padding:16px 18px;border:2px solid var(--k);box-shadow:0 4px 0 var(--y);margin-bottom:16px}
+.hm-hero b{display:block;color:var(--y);font-size:20px;font-weight:900}.hm-hero small{display:block;color:#c6ccd2;font-size:13px;margin-top:3px}
+.hm-today{border:2px solid var(--k);margin-bottom:16px;background:var(--bg)}
+.hm-th{display:flex;justify-content:space-between;align-items:baseline;padding:10px 14px;border-bottom:1.5px solid var(--k);background:var(--y);color:#101418}.hm-th b{font-size:16px;font-weight:900}.hm-th span{font-size:13px;font-weight:800}
+#hm_today{list-style:none;margin:0;padding:0}
+#hm_today li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+#hm_today li:last-child{border-bottom:0}
+#hm_today li.dn .hm-tt{text-decoration:line-through;color:var(--mut)}
+#hm_today li.late .hm-dd{color:var(--ng)}
+.hm-ck{flex:none;width:28px;height:28px;border:2px solid var(--k);background:#fff;color:#101418;font-weight:900;cursor:pointer;padding:0;font-size:16px;line-height:1}
+.hm-ck:disabled{background:var(--card);cursor:default;border-style:dashed}
+li.dn .hm-ck{background:var(--y)}
+.hm-tt{flex:1;min-width:0;font-size:14.5px;font-weight:600;line-height:1.4}
+.hm-dd{flex:none;font-size:12.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.hm-search{display:flex;align-items:center;gap:8px;height:46px;padding:0 14px;border:2px solid var(--k);margin-bottom:18px;color:var(--mut);background:var(--bg)}
+.hm-search input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:15px}
+.hm-sec{margin-bottom:22px}
+.hm-sh{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--k);padding-bottom:6px;margin-bottom:12px}.hm-sh b{font-size:17px;font-weight:900}.hm-sh span{font-size:12.5px;color:var(--mut)}
+.hm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px}
+.hm-app{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.hm-ic{width:58px;height:58px;display:flex;align-items:center;justify-content:center;border:2px solid var(--k);box-shadow:0 3px 0 var(--k);transition:transform .06s,box-shadow .06s}
+.hm-ic svg{width:28px;height:28px}
+.hm-app:active .hm-ic{transform:translateY(3px);box-shadow:0 0 0 var(--k)}
+.hm-app:focus-visible .hm-ic{outline:3px solid var(--y);outline-offset:2px}
+.hm-tx b{display:block;font-size:12.5px;font-weight:800;line-height:1.25;word-break:keep-all}.hm-tx small{display:none}
+@media (min-width:900px){
+ .hm-secs,#hm_secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 26px}
+ .hm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .hm-app{flex-direction:row;text-align:left;gap:12px;border:2px solid var(--k);padding:10px 12px;box-shadow:0 3px 0 var(--k);background:var(--bg)}
+ .hm-app:active{transform:translateY(3px);box-shadow:none}.hm-app:active .hm-ic{transform:none;box-shadow:none}
+ .hm-ic{width:46px;height:46px;flex:none;box-shadow:none}.hm-ic svg{width:24px;height:24px}
+ .hm-tx b{font-size:14.5px}.hm-tx small{display:block;font-size:12px;color:var(--mut);margin-top:2px;line-height:1.35}
+}
+#lockscr{position:fixed;inset:0;z-index:100;background:#101418;display:flex;align-items:center;justify-content:center;padding:20px}
+#lockscr[hidden]{display:none}
+.lk-box{width:min(360px,100%);display:flex;flex-direction:column;gap:12px;color:#fff;text-align:center}
+.lk-box b{color:var(--y);font-size:18px}.lk-box span{color:#c6ccd2;font-size:14px}
+#lk_in{height:56px;font-size:26px;text-align:center;letter-spacing:.4em;border:2px solid var(--y);background:#fff;color:#101418;outline:0}
+#lk_msg{min-height:20px;color:#ff8a80;font-size:13.5px;line-height:1.5}
+.lk-forget{all:unset;cursor:pointer;color:#9aa5af;font-size:13px;text-decoration:underline;margin-top:6px}
+body.locked>*:not(#lockscr):not(script){visibility:hidden}
+.hd-out .hd-h{font-size:15px;margin:16px 0 6px;font-weight:900}.hd-l{margin:0;padding-left:20px;font-size:14px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -700,6 +750,73 @@ details{margin-top:20px;border-top:1px solid var(--line);padding-top:10px}summar
 </div>
 </section>
 
+<!-- 홈 -->
+<section class="view" id="v-home">
+<div class="w pane hm">
+<div class="hm-hero"><div><b id="hm_date"></b><small id="hm_hi"></small></div></div>
+<div class="hm-today"><div class="hm-th"><b>오늘 할 일</b><span id="hm_tcnt"></span></div><ul id="hm_today"></ul></div>
+<label class="hm-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><input id="hm_q" type="search" placeholder="기능 찾기 (예: 시재, 품의, 연체료)" aria-label="기능 찾기"></label>
+<div id="hm_secs"></div>
+</div>
+</section>
+
+<!-- 백업 -->
+<section class="view" id="v-bkup">
+<div class="hd"><div class="w"><h1>백업 · 복원</h1><p>입력한 모든 자료를 파일 하나로 저장하고, 다른 PC나 폰에서 그대로 불러옵니다.</p></div></div>
+<div class="w pane"><div class="two">
+<div>
+<div class="box" id="bk_box"></div>
+<div class="acts"><button class="btn p" id="bk_save">백업 파일 저장</button><button class="btn" id="bk_copy">백업 내용 복사</button></div>
+<label class="l" style="margin-top:20px">백업 불러오기</label>
+<input class="f" id="bk_file" type="file" accept=".json,application/json">
+<textarea class="f" id="bk_paste" rows="4" placeholder="또는 복사해 둔 백업 내용을 여기에 붙여넣기" style="margin-top:8px"></textarea>
+<div class="acts"><button class="btn" id="bk_load">불러오기</button></div>
+<div id="bk_alert"></div>
+</div>
+<div><p class="muted">자료는 이 브라우저 안에만 저장됩니다. 브라우저 기록을 지우거나 PC를 바꾸면 사라지니, 일주일에 한 번은 백업 파일을 저장해 USB나 메일로 옮겨 두세요. 불러오기를 하면 지금 이 기기의 자료가 백업 파일 내용으로 바뀝니다. 파일 이름에는 날짜가 붙습니다.</p></div>
+</div></div>
+</section>
+
+<!-- 잠금 -->
+<section class="view" id="v-lock">
+<div class="hd"><div class="w"><h1>비밀번호 잠금</h1><p>도구를 열 때와 오래 안 쓸 때 비밀번호를 묻게 합니다.</p></div></div>
+<div class="w pane"><div class="two">
+<div>
+<div id="lk_state" class="box"></div>
+<div class="fg" style="margin-top:12px">
+<div><label class="l" for="lk_p1">새 비밀번호 (숫자 4~8자리)</label><input class="f" id="lk_p1" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></div>
+<div><label class="l" for="lk_p2">한 번 더</label><input class="f" id="lk_p2" type="password" inputmode="numeric" maxlength="8" autocomplete="new-password"></div>
+<div class="full"><label class="l">안 쓰면 자동 잠금</label><div class="seg" id="lk_idle"><button data-k="5" aria-pressed="false">5분</button><button data-k="10" aria-pressed="true">10분</button><button data-k="30" aria-pressed="false">30분</button><button data-k="0" aria-pressed="false">안 함</button></div></div>
+</div>
+<div class="acts"><button class="btn p" id="lk_set">잠금 켜기 · 바꾸기</button><button class="btn" id="lk_now">지금 잠그기</button><button class="btn" id="lk_off">잠금 끄기</button></div>
+<div id="lk_alert"></div>
+</div>
+<div><p class="muted">화면 잠금입니다. 관리사무소 PC를 여러 사람이 같이 쓸 때 화면을 가리는 용도이고, 브라우저에 저장된 자료 자체를 암호화하지는 않습니다. 비밀번호를 잊으면 이 기기의 자료를 모두 지워야 풀리니, 잠그기 전에 백업 파일을 꼭 저장해 두세요.</p></div>
+</div></div>
+</section>
+
+<!-- 인수인계서 -->
+<section class="view" id="v-hand">
+<div class="hd"><div class="w"><h1>인수인계서</h1><p>도구에 쌓인 자료로 진행 중인 일과 남은 문제를 정리해 줍니다. 휴가·퇴사·업무 교대 때 씁니다.</p></div></div>
+<div class="w pane"><div class="two">
+<div>
+<div class="fg">
+<div><label class="l" for="hd_from">인계자</label><input class="f" id="hd_from"></div>
+<div><label class="l" for="hd_to">인수자</label><input class="f" id="hd_to"></div>
+<div><label class="l" for="hd_d">인계일</label><input class="f" id="hd_d" type="date"></div>
+<div class="full"><label class="l" for="hd_memo">따로 알릴 내용</label><textarea class="f" id="hd_memo" rows="5" placeholder="예: 12월분 승강기 유지보수 계약 갱신 협의 중, 905동 1203호 분할 납부 약속(매월 20일)"></textarea></div>
+</div>
+<p class="muted">비밀번호, 인감·보안매체 보관 위치는 여기에 적지 말고 소장님께 직접 전달하세요.</p>
+</div>
+<div>
+<label class="l">미리보기</label>
+<div id="hd_out" class="hd-out"></div>
+<div class="acts"><button class="btn p" id="hd_print">인쇄</button><button class="btn" id="hd_copy">문구 복사</button></div>
+</div>
+</div></div>
+</section>
+
+<div id="lockscr" hidden><div class="lk-box"><b id="lk_org"></b><span>비밀번호를 입력하세요</span><input id="lk_in" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><div id="lk_msg"></div><button class="btn p" id="lk_go">열기</button><button class="lk-forget" id="lk_forget">비밀번호를 잊었어요</button></div></div>
 <div id="printbox"></div>
 <!-- 사진 읽기 -->
 <style>
@@ -845,11 +962,11 @@ function copy(t,m){const done=()=>say(m||'복사했습니다');if(legacyCopy(t))
 function segSet(el,btn){el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))}
 
 /* 탭 전환 */
-const CAT={biz:[['search','업종 검색'],['consult','입주 상담']],ten:[['tenants','입주사 명부']],doc:[['notice','공지문'],['dun','미납 독촉'],['moveout','퇴거 정산']],cal:[['tax','세무 일정'],['checks','점검·계약']],fee:[['fee','예상 관리비'],['late','연체료']],hr:[['pay','급여·4대보험'],['sev','퇴직금'],['mfee','위원 수당 세금']],books:[['req','품의서'],['exp','지출결의서'],['sj','시재 맞추기'],['rec','통장 대사'],['cash','소액현금'],['bud','예산 집행'],['wht','원천세 집계']],photo:[['photo','사진으로 만들기']]};
+const CAT={home:[['home','홈']],mng:[['bkup','백업 · 복원'],['lock','비밀번호 잠금'],['hand','인수인계서']],biz:[['search','업종 검색'],['consult','입주 상담']],ten:[['tenants','입주사 명부']],doc:[['notice','공지문'],['dun','미납 독촉'],['moveout','퇴거 정산']],cal:[['tax','세무 일정'],['checks','점검·계약']],fee:[['fee','예상 관리비'],['late','연체료']],hr:[['pay','급여·4대보험'],['sev','퇴직금'],['mfee','위원 수당 세금']],books:[['req','품의서'],['exp','지출결의서'],['sj','시재 맞추기'],['rec','통장 대사'],['cash','소액현금'],['bud','예산 집행'],['wht','원천세 집계']],photo:[['photo','사진으로 만들기']]};
 const V2C={};for(const c in CAT)CAT[c].forEach(([v])=>V2C[v]=c);
 const lastSub=ld('kic-sub',{});
 function show(v){
-  if(!V2C[v])v='search';const c=V2C[v];lastSub[c]=v;sv('kic-sub',lastSub);
+  if(!V2C[v])v='home';const c=V2C[v];lastSub[c]=v;sv('kic-sub',lastSub);
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.c===c));
   $('sub').innerHTML=CAT[c].length>1?CAT[c].map(([k,n])=>`<button data-v="${k}" aria-pressed="${k===v}">${n}</button>`).join(''):'';
@@ -1832,8 +1949,135 @@ PH_ACT.billCopy=()=>{const D=phData,I=D.items||[];copy(`[지출결의서]\n결�
   DB=d;UID=id;stores.forEach(s=>s.attach());drawT();drawK();
 }catch(e){}})();
 
+
+const HOMECFG={"key": "kic", "org": "평택지제 센트럴타워 관리사무소", "file": "centraltower", "taxView": "tax", "signTop": "관리소장", "sections": [{"t": "입주 · 업종", "d": "업종 판정 · 명부", "apps": [["search", "업종 검색", "#2563eb", "입주 가능 업종 찾기"], ["consult", "입주 상담", "#1d4ed8", "판정 · 답변 문구"], ["tenants", "입주사 명부", "#1e40af", "호실 · 연락처 · 계약"]]}, {"t": "매일 · 매월", "d": "시재 · 현금", "apps": [["sj", "시재 맞추기", "#0891b2", "통장별 전산 대조 · 차이 원인"], ["cash", "소액현금", "#0e7490", "출납부 · 보충 금액"], ["rec", "통장 대사", "#0f766e", "잔액 조정표"], ["photo", "사진으로 만들기", "#475569", "출력물 사진 → 문자·결의"]]}, {"t": "지출", "d": "품의 · 결의 · 예산", "apps": [["req", "품의서", "#d97706", "견적 비교 · 예산 잔액"], ["exp", "지출결의서", "#b45309", "인쇄 · 대장 · 한글 금액"], ["bud", "예산 집행", "#ca8a04", "집행률 · 초과 경고"]]}, {"t": "관리비 · 문서", "d": "관리비 · 독촉 · 퇴거", "apps": [["fee", "예상 관리비", "#16a34a", "면적으로 미리 계산"], ["late", "연체료", "#dc2626", "월별 일할 계산"], ["notice", "공지문", "#15803d", "공지 양식"], ["dun", "미납 독촉", "#b91c1c", "단계별 문구"], ["moveout", "퇴거 정산", "#166534", "정산 문구"]]}, {"t": "인건비 · 세금", "d": "급여 · 원천세", "apps": [["pay", "급여·4대보험", "#4338ca", "XpBiz 검산 · 최저임금"], ["sev", "퇴직금", "#3730a3", "평균임금 · 지급 기한"], ["mfee", "위원 수당 세금", "#6d28d9", "기타소득 8.8%"], ["wht", "원천세 집계", "#5b21b6", "홈택스 코드별 합계"]]}, {"t": "일정 · 관리", "d": "마감 · 점검 · 백업", "apps": [["tax", "세무 일정", "#334155", "신고·납부 마감"], ["checks", "점검·계약", "#475569", "법정 점검 주기"], ["bkup", "백업 · 복원", "#1f2937", "파일로 저장 · 다른 기기로"], ["lock", "비밀번호 잠금", "#111827", "화면 잠금 · 자동 잠금"], ["hand", "인수인계서", "#374151", "진행 중인 일 자동 정리"]]}]};
+/* ===== 홈 · 백업 · 잠금 · 인수인계 ===== */
+{
+const H=HOMECFG,P=H.key+'-',K=s=>P+'bk-'+s;
+const pd=s=>{if(!s)return null;const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const t0=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const num=s=>parseFloat(String(s??'').replace(/[^0-9.\-]/g,''))||0;
+const cm=n=>Math.round(n).toLocaleString('ko-KR');
+const row=(a,b,cls)=>`<div${cls?` class="${cls}"`:''}><span>${a}</span><span>${b}</span></div>`;
+const dd=d=>Math.round((d-t0())/864e5);
+const ddTxt=n=>n===0?'오늘':n>0?'D-'+n:(-n)+'일 지남';
+const IC={sj:'M4 7h16v10H4zM8 12h8M12 9v6',cash:'M3 7h18v10H3zM7 12h.01M17 12h.01M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',rec:'M4 6h11M4 12h16M4 18h11M17 4l3 2-3 2M17 16l3 2-3 2',close:'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5',photo:'M4 8h3l2-3h6l2 3h3v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',req:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',exp:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',bud:'M4 20V10M10 20V4M16 20v-7M22 20H2',bid:'M4 21h16M6 17l9-9 3 3-9 9H6zM13 6l3-3 3 3-3 3',move:'M4 12h12M12 6l6 6-6 6M20 4v16',cert:'M6 3h12v14H6zM9 8h6M9 12h6M10 17l-1 4 3-2 3 2-1-4',late:'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',pay:'M9 8a3 3 0 1 0 0-.01M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 11h5M18.5 8.5v5',sev:'M5 21V9l7-5 7 5v12zM9 21v-6h6v6',fee:'M8 3h8v4H8zM5 7h14v14H5zM9 12h6M9 16h4',wht:'M4 4h16v16H4zM8 9h8M8 13h8M8 17h4M16 17h.01',misc:'M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6',prepaid:'M4 5h16v14H4zM4 10h16M8 15h3',wh:'M5 4h14v16H5zM8 8h8M8 12h8M8 16h6',audit:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4 4M8 11l2 2 3-3.5',ltmc:'M3 20h18M6 20V10l6-5 6 5v10M10 20v-5h4v5',sched:'M4 6h16v15H4zM4 10h16M9 3v4M15 3v4',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',consult:'M4 5h16v11H9l-5 4z',tenants:'M4 21V5h10v16M14 9h6v12M7 9h4M7 13h4M7 17h4',notice:'M4 9v6h4l6 4V5L8 9zM18 9a3 3 0 0 1 0 6',dun:'M12 8v5M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',moveout:'M14 4h6v16h-6M3 12h11M10 8l4 4-4 4',tax:'M4 6h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M8 17h6',checks:'M9 11l3 3 8-8M20 12v7H4V5h11',mfee:'M8 3h8v4H8zM5 7h14v14H5zM9 12h6M9 16h4',bkup:'M12 3v12M7 10l5 5 5-5M4 19h16',lock:'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',hand:'M4 12h6l2-2 2 2h6M8 8l-4 4 4 4M16 8l4 4-4 4'};
+const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[k]||IC.sched}"/></svg>`;
+
+/* 홈 화면 */
+function hmSecs(){
+  const q=$('hm_q').value.trim();
+  $('hm_secs').innerHTML=H.sections.map(s=>{const apps=s.apps.filter(a=>!q||a[1].includes(q)||a[3].includes(q));if(!apps.length)return '';
+    return `<section class="hm-sec"><div class="hm-sh"><b>${esc(s.t)}</b><span>${esc(s.d)}</span></div><div class="hm-grid">${apps.map(([v,n,c,d])=>`<button class="hm-app" data-v="${v}"><span class="hm-ic" style="background:${c}">${svgI(v)}</span><span class="hm-tx"><b>${esc(n)}</b><small>${esc(d)}</small></span></button>`).join('')}</div></section>`}).join('')||'<p class="muted">찾는 기능이 없습니다.</p>';
+}
+$('hm_q').addEventListener('input',hmSecs);
+$('hm_secs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)location.hash=b.dataset.v});
+
+let DONE=ld(K('todo'),{});
+function todayItems(){
+  const t=t0(),T=ymd(t),it=[];
+  const sjl=ld(K('sjlog'),[]),s=sjl.find(x=>x.d===T);
+  it.push({k:'sj|'+T,v:'sj',txt:s?`오늘 시재 기록함 (${s.D?'차이 '+cm(s.D)+'원 남음':'모두 일치'})`:'오늘 시재 맞추기',dd:0,done:!!s&&!s.D,auto:true});
+  (typeof TAX!=='undefined'?TAX:[]).forEach(([d,n])=>{const D=pd(d),x=dd(D);if(x>=-3&&x<=14)it.push({k:'t|'+d+'|'+n,v:H.taxView,txt:n,dd:x,date:d})});
+  if(typeof MONTHLY!=='undefined'&&typeof nextMonthly==='function')MONTHLY.forEach(([d,n])=>{const D=nextMonthly(d);const x=dd(D);if(x>=0&&x<=7)it.push({k:'m|'+ymd(D)+'|'+n,v:'sched',txt:n,dd:x,date:ymd(D)})});
+  const rq=ld(K('reqlog'),[]).filter(r=>(r.st||'결재 대기')==='결재 대기');if(rq.length)it.push({k:'rq|'+T,v:'req',txt:`결재 대기 품의서 ${rq.length}건`,dd:0,auto:true});
+  const B=ld(K('bud'),{rows:[]});const over=B.rows.filter(r=>num(r.b)&&num(r.u)>num(r.b));if(over.length)it.push({k:'bu|'+T,v:'bud',txt:`예산 초과 항목 ${over.length}개 (${over.map(r=>r.n).join(', ')})`,dd:0,auto:true});
+  const lb=ld(P+'lastbackup','');const gap=lb?dd(pd(lb))*-1:999;if(gap>=7)it.push({k:'bk|'+T,v:'bkup',txt:lb?`백업한 지 ${gap}일 지났습니다`:'아직 백업 파일을 저장한 적이 없습니다',dd:0,auto:true});
+  return it.sort((a,b)=>a.dd-b.dd);
+}
+function hmToday(){
+  const it=todayItems();
+  const open=it.filter(x=>!(x.auto?x.done:DONE[x.k]));
+  $('hm_tcnt').textContent=open.length?`${open.length}건 남음`:'모두 끝냄';
+  $('hm_today').innerHTML=it.map(x=>{const dn=x.auto?x.done:!!DONE[x.k];return `<li class="${dn?'dn':''}${x.dd<0&&!dn?' late':''}" data-k="${esc(x.k)}" data-v="${x.v}"><button class="hm-ck" ${x.auto?'disabled':''} aria-label="끝냄 표시">${dn?'✓':''}</button><span class="hm-tt">${esc(x.txt)}</span><span class="hm-dd">${x.date?esc(x.date.slice(5).replace('-','/'))+' · ':''}${ddTxt(x.dd)}</span></li>`}).join('');
+}
+$('hm_today').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;
+  if(e.target.closest('.hm-ck')){const k=li.dataset.k;if(DONE[k])delete DONE[k];else DONE[k]=ymd(t0());sv(K('todo'),DONE);hmToday();return}
+  location.hash=li.dataset.v});
+function hmDraw(){const d=new Date();$('hm_date').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`;$('hm_hi').textContent=H.org;hmSecs();hmToday()}
+addEventListener('hashchange',()=>{if(location.hash==='#home'||location.hash===''){hmToday()}});
+hmDraw();
+
+/* 상단: 홈 버튼 */
+const brand=document.querySelector('.brand');
+const hb=document.createElement('button');hb.className='hm-back';hb.type='button';hb.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>홈';hb.onclick=()=>{location.hash='home'};brand.prepend(hb);
+const ttl=document.createElement('span');ttl.className='hm-ttl';brand.appendChild(ttl);
+const NAME={};H.sections.forEach(s=>s.apps.forEach(a=>NAME[a[0]]=a[1]));
+function topSync(){const v=location.hash.slice(1)||'home';const home=v==='home'||!document.getElementById('v-'+v);document.body.classList.toggle('at-home',home);ttl.textContent=home?'':(NAME[v]||'')}
+addEventListener('hashchange',topSync);topSync();
+
+/* 백업 */
+function bkData(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(P)&&k!==P+'lock')o[k]=localStorage.getItem(k)}}catch(_){}
+  if(typeof stores!=='undefined')stores.forEach(s=>{if(s.remote)o[P+s.name]=JSON.stringify(s.items)});return o}
+function bkDraw(){const o=bkData(),n=Object.keys(o).length,sz=Object.values(o).reduce((a,v)=>a+v.length,0),lb=ld(P+'lastbackup','');
+  $('bk_box').innerHTML=row('저장된 자료',n+'종류')+row('크기',(sz/1024).toFixed(1)+'KB')+row('마지막 백업',lb?kd(lb):'아직 없음','tot')}
+const bkName=()=>H.file+'_backup_'+ymd(t0()).replace(/-/g,'')+'.json';
+const bkJson=()=>JSON.stringify({tool:H.key,org:H.org,at:new Date().toISOString(),data:bkData()});
+$('bk_save').onclick=async()=>{const j=bkJson();let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(_){}if(dl){try{await dl.save({filename:bkName(),data:j});sv(P+'lastbackup',ymd(t0()));bkDraw();hmToday();say(bkName()+' 저장')}catch(_){say('저장을 취소했습니다. [백업 내용 복사]를 써도 됩니다')}return}try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download=bkName();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(_){copy(j,'파일 저장이 막혀 내용을 복사했습니다. 메모장에 붙여 저장하세요');}sv(P+'lastbackup',ymd(t0()));bkDraw();hmToday();say(bkName()+' 저장')};
+$('bk_copy').onclick=()=>{copy(bkJson(),'백업 내용을 복사했습니다. 메모장이나 메일에 붙여 두세요');sv(P+'lastbackup',ymd(t0()));bkDraw();hmToday()};
+let BKIN=null;
+$('bk_file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('bk_paste').value=await f.text();$('bk_alert').innerHTML='<div class="okm">파일을 읽었습니다. [불러오기]를 누르세요.</div>'});
+$('bk_load').onclick=()=>{let o;try{o=JSON.parse($('bk_paste').value)}catch(_){$('bk_alert').innerHTML='<div class="alert">백업 내용이 아닙니다. 파일을 다시 고르세요.</div>';return}
+  if(!o||!o.data||o.tool!==H.key){$('bk_alert').innerHTML=`<div class="alert">${o&&o.tool?'다른 도구('+esc(o.org||o.tool)+')의 백업입니다.':'백업 형식이 아닙니다.'}</div>`;return}
+  if(BKIN!==o.at){BKIN=o.at;$('bk_alert').innerHTML=`<div class="alert"><b>${esc(o.at.slice(0,10))} 백업 (${Object.keys(o.data).length}종류)</b>으로 지금 이 기기의 자료를 바꿉니다. 맞으면 [불러오기]를 한 번 더 누르세요.</div>`;return}
+  const keep=localStorage.getItem(P+'lock');Object.keys(bkData()).forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(k.startsWith(P))localStorage.setItem(k,v)});if(keep)localStorage.setItem(P+'lock',keep);
+  const tasks=[];if(typeof stores!=='undefined')stores.forEach(s=>{if(s.remote){const its=JSON.parse(o.data[P+s.name]||'[]');its.forEach(t=>tasks.push(s.put(t)))}});
+  Promise.allSettled(tasks).then(()=>{say('불러왔습니다. 화면을 다시 엽니다');setTimeout(()=>location.reload(),600)})};
+addEventListener('hashchange',()=>{if(location.hash==='#bkup')bkDraw()});bkDraw();
+
+/* 잠금 */
+const hsh=s=>{let h1=0x811c9dc5,h2=0x1b873593;for(let r=0;r<2000;r++)for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,16777619)>>>0;h2=Math.imul(h2^c^r,2246822507)>>>0}return h1.toString(16)+h2.toString(16)};
+let LK=ld(P+'lock',null),idleT=null;
+function lkDraw(){$('lk_state').innerHTML=row('잠금',LK?'켜짐':'꺼짐','tot')+(LK?row('자동 잠금',LK.idle?LK.idle+'분 안 쓰면':'안 함'):'');if(LK)segSet2('lk_idle',String(LK.idle))}
+const segSet2=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===v));
+$('lk_idle').addEventListener('click',e=>{const b=e.target.closest('button');if(b){segSet2('lk_idle',b.dataset.k);if(LK){LK.idle=+b.dataset.k;sv(P+'lock',LK);lkDraw();armIdle()}}});
+const idleVal=()=>+(document.querySelector('#lk_idle button[aria-pressed=true]')?.dataset.k??10);
+$('lk_set').onclick=()=>{const a=$('lk_p1').value,b=$('lk_p2').value;if(!/^\d{4,8}$/.test(a)){$('lk_alert').innerHTML='<div class="alert">숫자 4~8자리로 정하세요.</div>';return}if(a!==b){$('lk_alert').innerHTML='<div class="alert">두 번 넣은 비밀번호가 다릅니다.</div>';return}
+  const salt=Math.random().toString(36).slice(2);LK={salt,h:hsh(salt+a),idle:idleVal()};sv(P+'lock',LK);$('lk_p1').value=$('lk_p2').value='';$('lk_alert').innerHTML='<div class="okm">잠금을 켰습니다. 다음에 열 때부터 비밀번호를 묻습니다.</div>';lkDraw();armIdle()};
+$('lk_off').onclick=()=>{if(!LK)return;try{localStorage.removeItem(P+'lock')}catch(_){};LK=null;$('lk_alert').innerHTML='<div class="okm">잠금을 껐습니다.</div>';lkDraw()};
+$('lk_now').onclick=()=>{if(!LK){$('lk_alert').innerHTML='<div class="alert">먼저 비밀번호를 정하세요.</div>';return}lockNow()};
+$('lk_org').textContent=H.org;
+let FORGET=0;
+function lockNow(){const s=$('lockscr');s.hidden=false;document.body.classList.add('locked');$('lk_in').value='';$('lk_msg').textContent='';FORGET=0;$('lk_forget').textContent='비밀번호를 잊었어요';setTimeout(()=>$('lk_in').focus(),50)}
+function tryOpen(){if(!LK)return;if(hsh(LK.salt+$('lk_in').value)===LK.h){$('lockscr').hidden=true;document.body.classList.remove('locked');armIdle()}else{$('lk_msg').textContent='비밀번호가 다릅니다';$('lk_in').value=''}}
+$('lk_go').onclick=tryOpen;$('lk_in').addEventListener('keydown',e=>{if(e.key==='Enter')tryOpen()});
+$('lk_forget').onclick=()=>{if(FORGET===0){FORGET=1;$('lk_msg').textContent='잠금을 풀려면 이 기기에 저장된 이 도구의 자료를 모두 지워야 합니다. 백업 파일이 있으면 나중에 불러올 수 있습니다. 정말 지우려면 한 번 더 누르세요.';$('lk_forget').textContent='자료를 모두 지우고 잠금 풀기';return}
+  try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(P))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}catch(_){}location.reload()};
+function armIdle(){clearTimeout(idleT);if(LK&&LK.idle&&$('lockscr').hidden)idleT=setTimeout(lockNow,LK.idle*60000)}
+['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,()=>{if($('lockscr').hidden)armIdle()},{passive:true,capture:true}));
+if(LK)lockNow();lkDraw();
+
+/* 인수인계서 */
+let HD=ld(K('hand'),{from:'',to:'',d:'',memo:''});
+['from','to','d','memo'].forEach(k=>{$('hd_'+k).value=HD[k]||(k==='d'?ymd(t0()):'');$('hd_'+k).addEventListener('input',()=>{HD[k]=$('hd_'+k).value;sv(K('hand'),HD);hdDraw()})});
+function hdSections(){
+  const S=[];
+  const rq=ld(K('reqlog'),[]).filter(r=>!['집행 완료','반려'].includes(r.st||'결재 대기'));
+  S.push(['진행 중인 품의',rq.length?rq.map(r=>{const s=r.q&&r.q[r.sel];return `${r.no} ${r.t} — ${s?s.v+' '+cm(num(s.s))+'원(공급가액)':'업체 미정'} · ${r.st||'결재 대기'}${r.when?' · 집행 예정 '+r.when:''}`}):['없음']]);
+  const ex=ld(K('exlog'),[]).slice(-5).reverse();
+  S.push(['최근 지출결의 (5건)',ex.length?ex.map(e=>`${e.no} ${e.d} ${e.acc} ${e.sum||''} ${e.v||''}`):['없음']]);
+  const sjl=ld(K('sjlog'),[]);const last=sjl[sjl.length-1],bad=sjl.filter(x=>x.D).slice(-5);
+  S.push(['시재',[last?`마지막 기록 ${last.d}: 통장 ${cm(last.B)}원 / 전산 ${cm(last.E)}원 / ${last.D?'차이 '+cm(last.D)+'원':'일치'}`:'기록 없음',...bad.map(x=>`차이 남은 날 ${x.d}: ${cm(x.D)}원 — ${(x.rows||[]).filter(r=>num(r.b)-num(r.e)).map(r=>r.n+(r.m?'('+r.m+')':'')).join(', ')}`)]]);
+  const sj=ld(K('sj'),{rows:[]});if(sj.rows.length)S.push(['관리 통장',sj.rows.map(r=>r.n).filter(Boolean)]);
+  const ca=ld(K('cash'),{lim:'',real:'',rows:[]});let cb=num(ca.lim);ca.rows.forEach(r=>cb+=num(r.i)-num(r.o));
+  S.push(['소액현금',[`전도금 ${cm(num(ca.lim))}원 / 장부 잔액 ${cm(cb)}원${ca.real!==''?' / 세어 본 현금 '+cm(num(ca.real))+'원':''}`]]);
+  const B=ld(K('bud'),{rows:[],m:''});const ov=B.rows.filter(r=>num(r.b)&&num(r.u)>num(r.b));
+  S.push(['예산',B.rows.length?[`${B.m?B.m+'월까지 ':''}집행 ${cm(B.rows.reduce((a,r)=>a+num(r.u),0))}원 / 예산 ${cm(B.rows.reduce((a,r)=>a+num(r.b),0))}원`,...(ov.length?['초과: '+ov.map(r=>r.n+' '+cm(num(r.u)-num(r.b))+'원').join(', ')]:[])]:['입력 없음']]);
+  const up=(typeof TAX!=='undefined'?TAX:[]).filter(([d])=>{const x=dd(pd(d));return x>=0&&x<=45}).map(([d,n])=>`${d} ${n}`);
+  S.push(['45일 안의 마감',up.length?up:['없음']]);
+  return S;
+}
+function hdDraw(){const S=hdSections();$('hd_out').innerHTML=`<div class="box">${row('인계자 → 인수자',esc((HD.from||'-')+' → '+(HD.to||'-')))+row('인계일',HD.d?kd(HD.d):'-')}</div>`+S.map(([t,l])=>`<h3 class="hd-h">${esc(t)}</h3><ul class="hd-l">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')+(HD.memo?`<h3 class="hd-h">따로 알릴 내용</h3><p style="white-space:pre-wrap;margin:0">${esc(HD.memo)}</p>`:'')}
+const hdText=()=>`[인수인계서] ${H.org}\n인계자 ${HD.from||'-'} → 인수자 ${HD.to||'-'} / ${HD.d||''}\n`+hdSections().map(([t,l])=>`\n■ ${t}\n`+l.map(x=>'- '+x).join('\n')).join('\n')+(HD.memo?`\n\n■ 따로 알릴 내용\n${HD.memo}`:'');
+$('hd_copy').onclick=()=>copy(hdText(),'복사했습니다');
+$('hd_print').onclick=()=>{$('printbox').innerHTML=`<div class="pv"><h2>인 수 인 계 서</h2><div class="pvtop"><div>${esc(H.org)}<br>인계일: ${esc(HD.d?kd(HD.d):'')}</div><table class="pvs"><tr><th>인계자</th><th>인수자</th><th>${esc(H.signTop)}</th></tr><tr><td>${esc(HD.from)}</td><td>${esc(HD.to)}</td><td></td></tr></table></div>`+hdSections().map(([t,l])=>`<h3 style="font-size:15px;margin:14px 0 6px">${esc(t)}</h3><ul style="margin:0;padding-left:20px;font-size:13.5px;line-height:1.7">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')+(HD.memo?`<h3 style="font-size:15px;margin:14px 0 6px">따로 알릴 내용</h3><p style="white-space:pre-wrap;font-size:13.5px">${esc(HD.memo)}</p>`:'')+'</div>';
+  document.body.classList.add('printing');setTimeout(()=>{try{window.print()}catch(_){}setTimeout(()=>document.body.classList.remove('printing'),500)},50)};
+addEventListener('hashchange',()=>{if(location.hash==='#hand')hdDraw()});hdDraw();
+}
+
 drawSearch();show(location.hash.slice(1));
 }
+
 </script>
 </body>
 </html>
