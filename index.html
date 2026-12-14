@@ -45,7 +45,8 @@ mark{background:var(--y);color:var(--k);padding:0 1px}
 .mt input{width:100%;height:40px;border:1.5px solid var(--k);padding:0 6px;font-size:15px;background:#fff;color:#101418;border-radius:0}
 .mt .use{font-weight:800}.mt .bad{color:var(--ng);font-weight:800}
 
-#rq_q,#rq_log,#wh_t,#rc_t,#ca_t,#bu_t,#ex_t{min-width:600px}#wh_t td input,#rc_t td input,#ca_t td input,#bu_t td input{min-width:84px}
+#sj_t,#sj_log,#rq_q,#rq_log,#wh_t,#rc_t,#ca_t,#bu_t,#ex_t{min-width:600px}#wh_t td input,#rc_t td input,#ca_t td input,#bu_t td input{min-width:84px}
+.tips{margin-top:24px;max-width:760px}.tips h2{font-size:20px;margin:0 0 10px}.tips details{border:2px solid var(--k);margin-bottom:10px;background:#fff}.tips summary{cursor:pointer;padding:14px 16px;font-weight:800;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center}.tips summary::after{content:'+';font-size:22px;font-weight:700}.tips details[open] summary::after{content:'−'}.tips details[open] summary{border-bottom:1.5px solid var(--k);background:var(--y)}.tips .tb{padding:6px 16px 14px;font-size:15px;line-height:1.7}.tips .tb ol,.tips .tb ul{padding-left:20px;margin:8px 0}.tips .tb li{margin:5px 0}.tips table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}.tips td,.tips th{border:1px solid #c9cdd2;padding:7px 8px;text-align:left;vertical-align:top}.tips th{background:#f2f3f5}.tips .src{font-size:12.5px;color:#5b6570}
 #printbox{display:none}
 .pv{font-family:Pretendard,system-ui,sans-serif;color:#000;padding:10mm 8mm}.pv h2{text-align:center;letter-spacing:.5em;font-size:26px;margin:0 0 18px}
 .pvtop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;font-size:14px;line-height:1.7;margin-bottom:14px}
@@ -574,6 +575,59 @@ details{margin-top:20px;border-top:1px solid var(--line);padding-top:10px}summar
 </div></div>
 </section>
 
+<!-- 시재 맞추기 -->
+<section class="view" id="v-sj">
+<div class="hd"><div class="w"><h1>시재 맞추기</h1><p>통장마다 실제 잔액과 전산 잔액을 나란히 놓고, 어긋난 통장과 원인을 바로 찾습니다.</p></div></div>
+<div class="w pane">
+<div class="fg" style="max-width:640px">
+<div><label class="l" for="sj_d">기준일</label><input class="f" id="sj_d" type="date"></div>
+<div><label class="l" for="sj_who">확인자</label><input class="f" id="sj_who" placeholder="이름"></div>
+</div>
+<div style="overflow-x:auto;margin-top:12px"><table class="mt" id="sj_t"><thead><tr><th>통장</th><th>통장 잔액</th><th>전산 잔액</th><th>차이</th><th>원인 메모</th><th></th><th></th></tr></thead><tbody></tbody></table></div>
+<div class="acts"><button class="btn" id="sj_add">+ 통장 추가</button><button class="btn" id="sj_cash">소액현금 불러오기</button><button class="btn p" id="sj_save">오늘 시재 기록</button><button class="btn" id="sj_copy">시재표 복사</button><button class="btn" id="sj_next">다음 날로 (잔액 비우기)</button></div>
+<div class="box" id="sj_box" style="max-width:640px"></div>
+<div id="sj_alert" style="max-width:640px"></div>
+<label class="l" style="margin-top:22px">시재 기록 <span class="muted" id="sj_cnt"></span></label>
+<div style="overflow-x:auto;max-width:640px"><table class="mt" id="sj_log"><thead><tr><th>기준일</th><th>통장 합계</th><th>전산 합계</th><th>차이</th><th>확인자</th><th></th></tr></thead><tbody></tbody></table></div>
+<p class="muted">전산 잔액은 XpBiz 합계잔액시산표나 예금 원장의 통장별 잔액을 넣으세요. 차이가 생기는 흔한 원인은 시점 차이(카드·자동이체 수납이 전산엔 잡혔는데 돈은 며칠 뒤 입금), 전산에 안 넣은 이자·수수료, 이름 없이 들어온 입금, 같은 전표 두 번 입력입니다. 정기예금 이자는 이자소득세 14%와 지방소득세 1.4%를 떼고 들어오니, 전산에 세전 이자를 넣었다면 그 차이만큼 어긋납니다.</p>
+<div class="tips"><h2>시재 꿀팁</h2>
+<details open><summary>1. 매일 5분, 이 순서로 하면 됩니다</summary><div class="tb"><ol>
+<li><b>통장을 하나씩 따로 맞춥니다.</b> 합계만 맞으면 통장끼리 옮긴 돈을 한쪽만 처리한 실수를 놓칩니다.</li>
+<li><b>공식은 하나:</b> 어제 시재 + 오늘 들어온 돈 − 오늘 나간 돈 = 오늘 시재. 이 값이 통장 잔액과 같아야 합니다.</li>
+<li><b>들어온 돈은 XpBiz 수납 합계, 나간 돈은 오늘 결재된 지출결의서 합계</b>로 봅니다. 통장 거래내역을 옆에 띄우고 한 줄씩 체크 표시를 하면 빠집니다.</li>
+<li><b>맞으면 위 표에 넣고 [오늘 시재 기록].</b> 안 맞으면 차이 금액과 원인을 메모 칸에 적어 둡니다. 내일 원인이 풀리는 경우가 많습니다.</li>
+<li><b>카드·자동이체 수납은 돈이 며칠 늦게 들어옵니다.</b> XpBiz에 수납으로 잡힌 날과 통장 입금일이 다르면 그 건을 "정산 대기"로 메모해 두고 다음 날 확인합니다.</li><li><b>입주사가 회사 이름으로 보낸 입금</b>은 어느 호실 돈인지 바로 안 보일 수 있습니다. 호실과 금액으로 찾아 수납 처리합니다.</li>
+<li><b>월말에는 은행 잔고증명서로 맞춥니다.</b> 통장 사본이 아니라 은행이 발급한 잔고증명서와 장부를 대조하고, 월 결산서에 붙여 둡니다. 수선적립금처럼 잘 안 움직이는 통장일수록 원본 증명서가 중요합니다.</li>
+</ol></div></details>
+<details><summary>2. 안 맞을 때, 차이 금액부터 보세요</summary><div class="tb">
+<table><tr><th>차이가 이렇다면</th><th>원인일 가능성이 큰 것</th></tr>
+<tr><td>9로 나누어떨어짐 (예: 9,000원, 45,000원)</td><td>숫자 자리를 바꿔 적음 (54,000 → 45,000)</td></tr>
+<tr><td>어떤 한 건 금액과 똑같음</td><td>그 건을 전산에 안 넣었거나 통장에 아직 안 들어옴</td></tr>
+<tr><td>어떤 한 건 금액의 딱 2배</td><td>입금을 출금으로(또는 반대로) 넣음</td></tr>
+<tr><td>1만원 미만 끝전</td><td>이체 수수료, 예금 이자를 전산에 안 넣음</td></tr>
+<tr><td>통장 A는 +, 통장 B는 − 같은 금액</td><td>통장끼리 옮긴 돈(대체)을 한쪽에만 처리</td></tr>
+<tr><td>정기예금 이자 쪽만 조금 모자람</td><td>이자에서 이자소득세 14%와 지방소득세 1.4%를 떼고 들어옴. 전산엔 세전 이자를 넣었는지 확인</td></tr>
+<tr><td>100만원 넘게 차이</td><td>전표 누락, 같은 전표 두 번 입력, 월 단위 자동이체(전기·수도) 출금 미기장</td></tr></table>
+<p>그래도 못 찾으면 <b>날짜를 하루씩 좁혀 갑니다.</b> 마지막으로 맞았던 날 이후 통장 거래를 한 줄씩 XpBiz와 대조하면 반드시 나옵니다.</p></div></details>
+<details><summary>3. 이런 입금은 따로 챙기세요</summary><div class="tb"><ul>
+<li><b>이름이나 호수 없이 들어온 돈:</b> 바로 수납 처리하지 말고 가수금(누가 냈는지 모르는 돈)으로 따로 적어 둡니다. 입금 은행·시간·금액으로 미납 세대와 대조해 찾습니다.</li>
+<li><b>호수를 잘못 적은 입금:</b> 엉뚱한 세대에 수납되고 진짜 낸 세대는 미납으로 남습니다. 자동이체 세대에 같은 달 따로 입금이 들어오면 의심하세요.</li>
+<li><b>이사 세대:</b> 중간정산으로 받은 뒤 자동이체가 또 빠져나가는 경우가 흔합니다. 전출 정산 때 자동이체 해지 여부를 꼭 확인합니다.</li>
+<li><b>두 번 낸 세대:</b> 자동이체를 은행과 카드에 이중으로 신청한 경우입니다. 다음 달 차감이나 환불로 정리하고 메모를 남깁니다.</li>
+</ul></div></details>
+<details><summary>4. 나를 지키는 습관 (감사·사고 대비)</summary><div class="tb"><ul>
+<li><b>현금은 금고에, 받은 날 바로 입금.</b> 운동시설 이용료 같은 현금을 모아 두었다가 주 1회 입금하거나, 출납부 잔액이 마이너스인 채로 두면 감사에서 지적받습니다.</li>
+<li><b>이체는 2단계로.</b> 담당자가 이체를 등록하고 소장이 승인하는 방식으로 해 두면, 문제가 생겨도 내가 혼자 처리한 돈이 아니라는 기록이 남습니다.</li>
+<li><b>통장 인감·직인·보안매체는 내가 혼자 갖고 있지 않기.</b> 보통 인감은 회장, 직인과 보안매체는 소장이 보관합니다.</li>
+<li><b>잔고증명서는 은행에서 직접.</b> 경리가 증명서를 만들어 넘기는 구조에서 큰 횡령 사고가 났습니다. 소장이 직접 발급받거나 은행에서 바로 받도록 하면 의심받을 일이 없습니다.</li>
+<li><b>지출 통장에는 업체 이름이 찍히게.</b> 이체할 때 받는 사람 표시를 거래처 이름으로 남기면 나중에 통장만 봐도 설명이 됩니다.</li>
+<li>법원도 경리에게 맡겨 두고 잔고 확인을 소홀히 한 관리소장에게 배상 책임 50%를 물렸습니다. 매일 기록해 둔 시재표가 담당자와 소장 모두를 지켜 줍니다.</li>
+</ul></div></details>
+<details><summary>5. 어디서 숫자를 보나요 (XpBiz)</summary><div class="tb"><table><tr><th>필요한 숫자</th><th>보는 곳</th></tr><tr><td>그날 수납 합계</td><td>XpBiz 수납 화면의 일자별 수납 합계 (메뉴 이름은 출근 후 화면으로 맞추겠습니다)</td></tr><tr><td>통장별 잔액</td><td>XpBiz 회계 → 합계잔액시산표 또는 예금 원장</td></tr></table></div></details>
+<p class="src">출처: 공동주택관리법 시행규칙 제30조, 공동주택 회계처리기준, 이지스엔터프라이즈 아파트데스크 공지·매뉴얼, XpERP 수납 매뉴얼, 한국아파트신문 배진호 회계사 연재, 경기도 공동주택관리 감사 사례집, 서울서부지법 2021가합34414.</p></div>
+</div>
+</section>
+
 <!-- 통장 대사 -->
 <section class="view" id="v-rec">
 <div class="hd"><div class="w"><h1>통장 잔액 맞추기</h1><p>장부 잔액과 통장 잔액이 다를 때 차이 나는 건을 넣어 0원이 되는지 확인합니다.</p></div></div>
@@ -791,7 +845,7 @@ function copy(t,m){const done=()=>say(m||'복사했습니다');if(legacyCopy(t))
 function segSet(el,btn){el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))}
 
 /* 탭 전환 */
-const CAT={biz:[['search','업종 검색'],['consult','입주 상담']],ten:[['tenants','입주사 명부']],doc:[['notice','공지문'],['dun','미납 독촉'],['moveout','퇴거 정산']],cal:[['tax','세무 일정'],['checks','점검·계약']],fee:[['fee','예상 관리비'],['late','연체료']],hr:[['pay','급여·4대보험'],['sev','퇴직금'],['mfee','위원 수당 세금']],books:[['req','품의서'],['exp','지출결의서'],['rec','통장 대사'],['cash','소액현금'],['bud','예산 집행'],['wht','원천세 집계']],photo:[['photo','사진으로 만들기']]};
+const CAT={biz:[['search','업종 검색'],['consult','입주 상담']],ten:[['tenants','입주사 명부']],doc:[['notice','공지문'],['dun','미납 독촉'],['moveout','퇴거 정산']],cal:[['tax','세무 일정'],['checks','점검·계약']],fee:[['fee','예상 관리비'],['late','연체료']],hr:[['pay','급여·4대보험'],['sev','퇴직금'],['mfee','위원 수당 세금']],books:[['req','품의서'],['exp','지출결의서'],['sj','시재 맞추기'],['rec','통장 대사'],['cash','소액현금'],['bud','예산 집행'],['wht','원천세 집계']],photo:[['photo','사진으로 만들기']]};
 const V2C={};for(const c in CAT)CAT[c].forEach(([v])=>V2C[v]=c);
 const lastSub=ld('kic-sub',{});
 function show(v){
@@ -1276,7 +1330,7 @@ ltDraw();
 
 
 }
-const BOOKCFG={"key": "kic", "org": "평택지제 센트럴타워 관리사무소", "sign": "담당,관리소장,관리인", "accounts": ["# 관리비", "인건비", "제사무비", "제세공과금", "피복비·교육훈련비", "청소비", "경비비", "소독비", "승강기유지비", "수선유지비", "위탁관리수수료", "관리용품 구입비", "# 사용료 등", "공용 전기료", "공용 수도료", "건물 보험료", "관리위원회 운영비", "관리단집회 경비", "# 그 밖", "수선적립금 사용", "관리비예치금 반환", "그 밖의 지출"], "cashMax": 100000, "budItems": ["인건비", "제사무비", "청소비", "경비비", "소독비", "승강기유지비", "수선유지비", "위탁관리수수료", "건물 보험료", "관리위원회 운영비"], "expNote": "결재 단계와 기준 금액은 건물 관리규약을 따르세요. 전유부분 50개 이상 집합건물의 관리인은 회계장부를 작성하고 5년간 보관해야 합니다(집합건물법 제26조의2). 소액현금 경고 기준 10만원은 도구 기본값입니다.", "budNote": "예산 편성과 변경 절차는 관리규약(관리단집회·관리위원회 결의)을 따릅니다.", "budOver": "초과 집행 전에 관리규약에 정한 절차로 예산 변경 승인을 받으세요.", "reqNote": "품의는 집행 전에 받는 승인입니다. 결재 단계와 금액 기준은 건물 관리규약을 따르세요. 큰 공사는 관리위원회 의결이 필요한지 규약을 확인하세요."};
+const BOOKCFG={"key": "kic", "org": "평택지제 센트럴타워 관리사무소", "sign": "담당,관리소장,관리인", "accounts": ["# 관리비", "인건비", "제사무비", "제세공과금", "피복비·교육훈련비", "청소비", "경비비", "소독비", "승강기유지비", "수선유지비", "위탁관리수수료", "관리용품 구입비", "# 사용료 등", "공용 전기료", "공용 수도료", "건물 보험료", "관리위원회 운영비", "관리단집회 경비", "# 그 밖", "수선적립금 사용", "관리비예치금 반환", "그 밖의 지출"], "cashMax": 100000, "budItems": ["인건비", "제사무비", "청소비", "경비비", "소독비", "승강기유지비", "수선유지비", "위탁관리수수료", "건물 보험료", "관리위원회 운영비"], "expNote": "결재 단계와 기준 금액은 건물 관리규약을 따르세요. 전유부분 50개 이상 집합건물의 관리인은 회계장부를 작성하고 5년간 보관해야 합니다(집합건물법 제26조의2). 소액현금 경고 기준 10만원은 도구 기본값입니다.", "budNote": "예산 편성과 변경 절차는 관리규약(관리단집회·관리위원회 결의)을 따릅니다.", "budOver": "초과 집행 전에 관리규약에 정한 절차로 예산 변경 승인을 받으세요.", "reqNote": "품의는 집행 전에 받는 승인입니다. 결재 단계와 금액 기준은 건물 관리규약을 따르세요. 큰 공사는 관리위원회 의결이 필요한지 규약을 확인하세요.", "sjDefault": ["관리비 수납 통장", "수선적립금 통장", "관리비예치금 통장", "정기예금"]};
 /* 장부: 지출결의서 · 통장 대사 · 소액현금 · 예산 집행 · 원천세 */
 {
 const C=BOOKCFG,K=s=>C.key+'-bk-'+s;
@@ -1436,6 +1490,43 @@ $('rc_add').onclick=()=>{RC.rows.push({t:'bo',n:'',a:''});rcSave();rcDraw(1)};
 $('rc_reset').onclick=()=>{const old=RC;RC={acc:RC.acc,d:'',book:'',bank:'',rows:[]};rcSave();rcDraw(1);say('비웠습니다',()=>{RC=old;rcSave();rcDraw(1)})};
 $('rc_copy').onclick=()=>copy(`[은행 잔액 조정표] ${RC.acc||''} ${RC.d?kd(RC.d)+' 기준':''}\n`+boxText('rc_box')+'\n'+RC.rows.map(r=>`- ${RT.find(t=>t[0]===r.t)[1]}: ${r.n} ${cm(num(r.a))}원`).join('\n')+'\n'+$('rc_alert').innerText,'복사했습니다');
 rcDraw(1);
+
+/* ===== 시재 맞추기 ===== */
+let SJ=ld(K('sj'),{d:'',who:'',rows:C.sjDefault.map(n=>({n,b:'',e:'',m:''}))}),SJL=ld(K('sjlog'),[]);
+const sjHint=(d)=>{const a=Math.abs(d),h=[];
+  if(d>0)h.push('통장이 많음: 전산에 안 넣은 이자·환급, 이름 없이 들어온 입금, 수납 처리 누락');
+  else h.push('전산이 많음: 전산에 안 넣은 수수료·자동이체 출금, 카드·자동이체 수납 정산 대기, 이체 예약');
+  if(a<10000)h.push('1만원 미만이면 이체 수수료나 이자 끝전부터');
+  if(a>=9&&a%9===0)h.push('9로 나누어떨어짐: 숫자 자리를 바꿔 적었을 수 있음');
+  if(a>=1000000)h.push('100만원 이상이면 전표 누락이나 두 번 입력부터');
+  return h};
+function sjDraw(full){
+  if(full){$('sj_d').value=SJ.d||ymd(t0());$('sj_who').value=SJ.who||'';
+    $('sj_t').tBodies[0].innerHTML=SJ.rows.map((r,i)=>`<tr data-i="${i}"><td><input data-f="n" value="${esc(r.n)}"></td><td><input data-f="b" inputmode="numeric" value="${esc(r.b)}"></td><td><input data-f="e" inputmode="numeric" value="${esc(r.e)}"></td><td class="use" data-d></td><td><input data-f="m" value="${esc(r.m)}" placeholder="차이 원인"></td><td><button class="btn" data-go style="min-height:36px;padding:0 10px">맞추기</button></td><td>${delBtn}</td></tr>`).join('')}
+  let B=0,E=0,bad=[],filled=0;
+  [...$('sj_t').tBodies[0].rows].forEach((tr,i)=>{const r=SJ.rows[i];if(!r)return;const has=r.b!==''&&r.e!=='';const d=num(r.b)-num(r.e);B+=num(r.b);E+=num(r.e);if(has)filled++;
+    const c=tr.querySelector('[data-d]');c.textContent=has?(d===0?'일치':(d>0?'+':'')+cm(d)):'';c.style.color=has&&d!==0?'var(--ng)':'';tr.style.background=has&&d!==0?'#fff3f2':'';
+    if(has&&d!==0)bad.push({n:r.n||'통장',d,m:r.m})});
+  const D=B-E;
+  $('sj_box').innerHTML=row('통장 잔액 합계',cm(B)+'원')+row('전산 잔액 합계',cm(E)+'원')+row('차이',D===0?'0원':(D>0?'+':'')+cm(D)+'원','tot')+row('맞춘 통장',`${filled-bad.length} / ${SJ.rows.length}`);
+  $('sj_alert').innerHTML=!filled?'':!bad.length&&filled===SJ.rows.length?'<div class="okm"><b>모든 통장이 맞습니다.</b> 시재를 기록해 두세요.</div>':bad.map(x=>`<div class="alert"><b>${esc(x.n)}: ${x.d>0?'+':''}${cm(x.d)}원</b>${x.m?' (메모: '+esc(x.m)+')':''}<br>${sjHint(x.d).map(esc).join('<br>')}</div>`).join('')+(bad.length&&bad.reduce((s,x)=>s+x.d,0)===0?'<div class="okm">통장별로는 어긋나지만 합계는 맞습니다. 통장끼리 옮긴 돈(대체 이체)을 전산에서 한쪽만 처리했을 가능성이 큽니다.</div>':'');
+  return {B,E,D,bad:bad.length};
+}
+const sjSave=()=>sv(K('sj'),SJ);
+['d','who'].forEach(k=>$('sj_'+k).addEventListener('input',()=>{SJ[k]=$('sj_'+k).value;sjSave();sjDraw()}));
+$('sj_t').addEventListener('input',e=>{const tr=e.target.closest('tr');const f=e.target.dataset.f;if(tr&&f){SJ.rows[+tr.dataset.i][f]=e.target.value;sjSave();sjDraw()}});
+$('sj_t').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const i=+tr.dataset.i;
+  if(e.target.closest('[data-go]')){const r=SJ.rows[i];RC={acc:r.n,d:SJ.d||ymd(t0()),book:r.e,bank:r.b,rows:[]};sv(K('rec'),RC);rcDraw(1);location.hash='rec';say('통장 대사로 옮겼습니다. 차이 나는 건을 넣으세요');return}
+  if(e.target.closest('[data-del]')){const old=SJ.rows.splice(i,1)[0];sjSave();sjDraw(1);say('지웠습니다',()=>{SJ.rows.splice(i,0,old);sjSave();sjDraw(1)})}});
+$('sj_add').onclick=()=>{SJ.rows.push({n:'',b:'',e:'',m:''});sjSave();sjDraw(1)};
+$('sj_cash').onclick=()=>{const c=ld(K('cash'),{lim:'',real:'',rows:[]});let bal=num(c.lim);c.rows.forEach(r=>bal+=num(r.i)-num(r.o));const r={n:'소액현금',b:c.real===''?'':String(num(c.real)),e:String(bal),m:''};const i=SJ.rows.findIndex(x=>x.n==='소액현금');if(i>=0)SJ.rows[i]=r;else SJ.rows.push(r);sjSave();sjDraw(1);say(c.real===''?'장부 잔액만 넣었습니다. 세어 본 현금을 입력하세요':'소액현금을 불러왔습니다')};
+function sjDrawLog(){$('sj_cnt').textContent=SJL.length?`(${SJL.length}일)`:'';
+  $('sj_log').tBodies[0].innerHTML=SJL.slice().reverse().slice(0,60).map(x=>`<tr data-d="${esc(x.d)}"><td>${esc(x.d)}</td><td>${cm(x.B)}</td><td>${cm(x.E)}</td><td class="use" style="${x.D?'color:var(--ng)':''}">${x.D?cm(x.D):'일치'}</td><td>${esc(x.who||'')}</td><td>${delBtn}</td></tr>`).join('')||'<tr><td colspan="6" class="muted">아직 없습니다.</td></tr>'}
+$('sj_save').onclick=()=>{const s=sjDraw();const d=SJ.d||ymd(t0());const rec={d,who:SJ.who,B:s.B,E:s.E,D:s.D,rows:JSON.parse(JSON.stringify(SJ.rows))};const i=SJL.findIndex(x=>x.d===d);if(i>=0)SJL[i]=rec;else{SJL.push(rec);SJL.sort((a,b)=>a.d<b.d?-1:1)}sv(K('sjlog'),SJL);sjDrawLog();say(s.D===0&&!s.bad?'시재를 기록했습니다 (일치)':'기록했습니다. 차이가 남아 있습니다')};
+$('sj_log').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const d=e.target.closest('tr').dataset.d,i=SJL.findIndex(x=>x.d===d),old=SJL.splice(i,1)[0];sv(K('sjlog'),SJL);sjDrawLog();say('지웠습니다',()=>{SJL.splice(i,0,old);sv(K('sjlog'),SJL);sjDrawLog()})});
+$('sj_copy').onclick=()=>{const s=sjDraw();copy(`[시재표] ${SJ.d?kd(SJ.d):''}${SJ.who?' 확인: '+SJ.who:''}\n`+SJ.rows.map(r=>{const d=num(r.b)-num(r.e);return `${r.n}: 통장 ${cm(num(r.b))} / 전산 ${cm(num(r.e))} → ${d===0?'일치':(d>0?'+':'')+cm(d)}${r.m?' ('+r.m+')':''}`}).join('\n')+`\n합계: 통장 ${cm(s.B)}원 / 전산 ${cm(s.E)}원 / 차이 ${cm(s.D)}원`,'복사했습니다')};
+$('sj_next').onclick=()=>{const old=JSON.parse(JSON.stringify(SJ));const d=pd(SJ.d||ymd(t0()));SJ={d:ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1)),who:SJ.who,rows:SJ.rows.map(r=>({n:r.n,b:'',e:'',m:''}))};sjSave();sjDraw(1);say('다음 날 시재표를 시작합니다',()=>{SJ=old;sjSave();sjDraw(1)})};
+sjDraw(1);sjDrawLog();
 
 /* ===== 소액현금 ===== */
 let CA=ld(K('cash'),{m:'',lim:'',real:'',rows:[]});
