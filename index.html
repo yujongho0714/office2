@@ -220,6 +220,36 @@ body.locked>*:not(#lockscr):not(script){visibility:hidden}
 @media (min-width:1280px) and (max-width:1500px){#hm_secs{display:block}}
 .hm-l{order:0}.hm-r{order:1}.hm-main{order:2}
 @media (min-width:1280px){.hm-l,.hm-r,.hm-main{order:0}}
+.hm-sl{list-style:none;margin:0;padding:6px 12px 10px}
+.hm-sl li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.hm-sl li:last-child{border-bottom:0}
+.hm-sl .su-n{width:26px;height:26px;font-size:13px}.hm-sl li.cur .su-n{background:var(--y);color:#101418}
+.hm-sl .su-tx b{font-size:13.5px}.hm-sl .su-tx small{display:none}.hm-sl li.cur .su-tx small{display:block;font-size:12px}
+.hm-sl .btn{min-height:34px;font-size:12.5px;padding:0 10px;white-space:nowrap}
+.hm-slp[hidden]{display:none}
+.ck-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.ck-bar{flex:1;min-width:180px;height:14px;background:var(--line);border:1.5px solid var(--k)}.ck-bar i{display:block;height:100%;background:var(--y);width:0;transition:width .2s}
+.ck-top b{font-size:15px;white-space:nowrap}
+.ck-sec{margin:18px 0}
+.ck-sh{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--k);padding-bottom:6px}.ck-sh b{font-size:17px}.ck-sh span{font-weight:800;color:var(--mut);font-size:13.5px}
+.ck-sec ul{list-style:none;margin:0;padding:0}
+.ck-sec li{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--line)}
+.ck-box{flex:none;width:28px;height:28px;border:2px solid var(--k);background:var(--bg);color:#101418;font-weight:900;font-size:15px;cursor:pointer;padding:0;margin-top:1px}
+.ck-sec li.on .ck-box{background:var(--y)}
+.ck-tx{flex:1;min-width:0}.ck-tx>b{display:block;font-size:15px;line-height:1.45}
+.ck-sec li.on .ck-tx>b{color:var(--mut)}
+.ck-meta{display:flex;flex-direction:column;gap:1px;margin-top:3px;font-size:13px;color:var(--mut)}
+.ck-meta em{font-style:normal;font-weight:800;color:var(--ink);display:inline-block;min-width:56px}
+.ck-files{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ck-f{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--k);padding:3px 4px 3px 8px;font-size:12.5px;max-width:100%;background:var(--card)}
+.ck-f small{color:var(--mut)}.ck-f button{border:0;background:#101418;color:#fff;width:20px;height:20px;cursor:pointer;font-weight:900;padding:0}
+.ck-note{display:block;margin-top:6px;color:var(--ok);font-weight:700}
+.ck-up{flex:none;align-self:center;border:2px solid var(--k);padding:8px 10px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 3px 0 var(--k);background:var(--bg);white-space:nowrap}
+.ck-up:active{transform:translateY(3px);box-shadow:none}
+#ck_list.hide-on li.on{display:none}
+.ck-send{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:2px solid var(--k);padding:16px;margin:22px 0 10px;background:rgba(255,216,74,.14)}
+.ck-send>div{flex:1;min-width:240px}.ck-send b{display:block;font-size:17px}.ck-send small{display:block;color:var(--mut);font-size:13px;margin-top:3px}
+.ck-send .btn{font-size:16px;padding:0 20px;min-height:52px}
+@media (max-width:640px){.ck-sec li{flex-wrap:wrap}.ck-up{margin-left:40px}}
 </style>
 </head>
 <body>
@@ -950,6 +980,20 @@ details{margin-top:20px;border-top:1px solid var(--line);padding-top:10px}summar
 </section>
 
 <div id="lockscr" hidden><div class="lk-box"><b id="lk_org"></b><span>비밀번호를 입력하세요</span><input id="lk_in" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><div id="lk_msg"></div><button class="btn p" id="lk_go">열기</button><button class="lk-forget" id="lk_forget">비밀번호를 잊었어요</button></div></div>
+<!-- 자료 체크리스트 -->
+<section class="view" id="v-check">
+<div class="hd"><div class="w"><h1>자료 체크리스트</h1><p>이 관리사무소에 딱 맞게 도구를 완성하는 데 필요한 자료입니다. 항목마다 사진이나 파일을 올리고, 모이면 한 번에 묶어 카톡으로 보내세요.</p></div></div>
+<div class="w pane">
+<div class="ck-top"><div class="ck-bar"><i id="ck_bar"></i></div><b id="ck_pct"></b><button class="btn" id="ck_hide" aria-pressed="false">받은 것 숨기기</button></div>
+<div id="ck_list"></div>
+<div class="ck-send">
+<div><b>다 모았으면 보내기</b><small id="ck_info"></small><small>항목별 폴더로 나눠 ZIP 파일 하나로 묶습니다. 폰에서는 공유 창에서 카카오톡을 고르고, PC에서는 저장된 파일을 카카오톡 PC로 보내세요.</small></div>
+<button class="btn p" id="ck_zip" type="button">전체 파일 묶어서 카톡으로 보내기</button>
+</div>
+<div id="ck_warn"></div><div id="ck_msg"></div>
+<p class="muted">올린 파일은 보내기 전까지 이 기기 브라우저에만 남아 있고, 어디로도 전송되지 않습니다. 엑셀이 없는 자료는 화면 캡처나 출력물 사진도 됩니다. 이름·연락처·계좌 같은 개인정보는 가리고 찍어도 형식만 보면 맞출 수 있습니다.</p>
+</div>
+</section>
 <div id="printbox"></div>
 <!-- 사진 읽기 -->
 <style>
@@ -1095,7 +1139,7 @@ function copy(t,m){const done=()=>say(m||'복사했습니다');if(legacyCopy(t))
 function segSet(el,btn){el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))}
 
 /* 탭 전환 */
-const CAT={home:[['home','홈']],mng:[['bkup','백업 · 복원'],['lock','비밀번호 잠금'],['hand','인수인계서']],biz:[['search','업종 검색'],['consult','입주 상담']],ten:[['tenants','입주사 명부']],doc:[['notice','공지문'],['dun','미납 독촉'],['moveout','퇴거 정산']],cal:[['tax','세무 일정'],['checks','점검·계약']],fee:[['fee','예상 관리비'],['late','연체료']],hr:[['pay','급여·4대보험'],['sev','퇴직금'],['mfee','위원 수당 세금']],books:[['req','품의서'],['exp','지출결의서'],['sj','시재 맞추기'],['rec','통장 대사'],['cash','소액현금'],['bud','예산 집행'],['wht','원천세 집계']],photo:[['photo','사진으로 만들기']]};
+const CAT={home:[['home','홈']],mng:[['check','자료 체크리스트'],['bkup','백업 · 복원'],['lock','비밀번호 잠금'],['hand','인수인계서']],biz:[['search','업종 검색'],['consult','입주 상담']],ten:[['tenants','입주사 명부']],doc:[['notice','공지문'],['dun','미납 독촉'],['moveout','퇴거 정산']],cal:[['tax','세무 일정'],['checks','점검·계약']],fee:[['fee','예상 관리비'],['late','연체료']],hr:[['pay','급여·4대보험'],['sev','퇴직금'],['mfee','위원 수당 세금']],books:[['req','품의서'],['exp','지출결의서'],['sj','시재 맞추기'],['rec','통장 대사'],['cash','소액현금'],['bud','예산 집행'],['wht','원천세 집계']],photo:[['photo','사진으로 만들기']]};
 const V2C={};for(const c in CAT)CAT[c].forEach(([v])=>V2C[v]=c);
 const lastSub=ld('kic-sub',{});
 function show(v){
@@ -2220,7 +2264,7 @@ PH_ACT.billCopy=()=>{const D=phData,I=D.items||[];copy(`[지출결의서]\n결�
 }catch(e){}})();
 
 
-const HOMECFG={"key": "kic", "org": "평택지제 센트럴타워 관리사무소", "file": "centraltower", "taxView": "tax", "signTop": "관리소장", "sections": [{"t": "입주 · 업종", "d": "업종 판정 · 명부", "apps": [["search", "업종 검색", "#2563eb", "입주 가능 업종 찾기"], ["consult", "입주 상담", "#1d4ed8", "판정 · 답변 문구"], ["tenants", "입주사 명부", "#1e40af", "호실 · 연락처 · 계약"]]}, {"t": "매일 · 매월", "d": "시재 · 현금", "apps": [["sj", "시재 맞추기", "#0891b2", "통장별 전산 대조 · 차이 원인"], ["cash", "소액현금", "#0e7490", "출납부 · 보충 금액"], ["rec", "통장 대사", "#0f766e", "잔액 조정표"], ["photo", "사진으로 만들기", "#475569", "출력물 사진 → 문자·결의"]]}, {"t": "지출", "d": "품의 · 결의 · 예산", "apps": [["req", "품의서", "#d97706", "견적 비교 · 예산 잔액"], ["exp", "지출결의서", "#b45309", "인쇄 · 대장 · 한글 금액"], ["bud", "예산 집행", "#ca8a04", "집행률 · 초과 경고"]]}, {"t": "관리비 · 문서", "d": "관리비 · 독촉 · 퇴거", "apps": [["fee", "예상 관리비", "#16a34a", "면적으로 미리 계산"], ["late", "연체료", "#dc2626", "월별 일할 계산"], ["notice", "공지문", "#15803d", "공지 양식"], ["dun", "미납 독촉", "#b91c1c", "단계별 문구"], ["moveout", "퇴거 정산", "#166534", "정산 문구"]]}, {"t": "인건비 · 세금", "d": "급여 · 원천세", "apps": [["pay", "급여·4대보험", "#4338ca", "XpBiz 검산 · 최저임금"], ["sev", "퇴직금", "#3730a3", "평균임금 · 지급 기한"], ["mfee", "위원 수당 세금", "#6d28d9", "기타소득 8.8%"], ["wht", "원천세 집계", "#5b21b6", "홈택스 코드별 합계"]]}, {"t": "일정 · 관리", "d": "마감 · 점검 · 백업", "apps": [["tax", "세무 일정", "#334155", "신고·납부 마감"], ["checks", "점검·계약", "#475569", "법정 점검 주기"], ["bkup", "백업 · 복원", "#1f2937", "파일로 저장 · 다른 기기로"], ["lock", "비밀번호 잠금", "#111827", "화면 잠금 · 자동 잠금"], ["hand", "인수인계서", "#374151", "진행 중인 일 자동 정리"]]}]};
+const HOMECFG={"key": "kic", "org": "평택지제 센트럴타워 관리사무소", "file": "centraltower", "taxView": "tax", "signTop": "관리소장", "sections": [{"t": "입주 · 업종", "d": "업종 판정 · 명부", "apps": [["search", "업종 검색", "#2563eb", "입주 가능 업종 찾기"], ["consult", "입주 상담", "#1d4ed8", "판정 · 답변 문구"], ["tenants", "입주사 명부", "#1e40af", "호실 · 연락처 · 계약"]]}, {"t": "매일 · 매월", "d": "시재 · 현금", "apps": [["sj", "시재 맞추기", "#0891b2", "통장별 전산 대조 · 차이 원인"], ["cash", "소액현금", "#0e7490", "출납부 · 보충 금액"], ["rec", "통장 대사", "#0f766e", "잔액 조정표"], ["photo", "사진으로 만들기", "#475569", "출력물 사진 → 문자·결의"]]}, {"t": "지출", "d": "품의 · 결의 · 예산", "apps": [["req", "품의서", "#d97706", "견적 비교 · 예산 잔액"], ["exp", "지출결의서", "#b45309", "인쇄 · 대장 · 한글 금액"], ["bud", "예산 집행", "#ca8a04", "집행률 · 초과 경고"]]}, {"t": "관리비 · 문서", "d": "관리비 · 독촉 · 퇴거", "apps": [["fee", "예상 관리비", "#16a34a", "면적으로 미리 계산"], ["late", "연체료", "#dc2626", "월별 일할 계산"], ["notice", "공지문", "#15803d", "공지 양식"], ["dun", "미납 독촉", "#b91c1c", "단계별 문구"], ["moveout", "퇴거 정산", "#166534", "정산 문구"]]}, {"t": "인건비 · 세금", "d": "급여 · 원천세", "apps": [["pay", "급여·4대보험", "#4338ca", "XpBiz 검산 · 최저임금"], ["sev", "퇴직금", "#3730a3", "평균임금 · 지급 기한"], ["mfee", "위원 수당 세금", "#6d28d9", "기타소득 8.8%"], ["wht", "원천세 집계", "#5b21b6", "홈택스 코드별 합계"]]}, {"t": "일정 · 관리", "d": "마감 · 점검 · 백업", "apps": [["tax", "세무 일정", "#334155", "신고·납부 마감"], ["checks", "점검·계약", "#475569", "법정 점검 주기"], ["bkup", "백업 · 복원", "#1f2937", "파일로 저장 · 다른 기기로"], ["lock", "비밀번호 잠금", "#111827", "화면 잠금 · 자동 잠금"], ["hand", "인수인계서", "#374151", "진행 중인 일 자동 정리"], ["check", "자료 체크리스트", "#0f766e", "필요한 자료 올리고 묶어 보내기"]]}]};
 /* ===== 홈 · 백업 · 잠금 · 인수인계 ===== */
 {
 const H=HOMECFG,P=H.key+'-',K=s=>P+'bk-'+s;
@@ -2231,7 +2275,7 @@ const cm=n=>Math.round(n).toLocaleString('ko-KR');
 const row=(a,b,cls)=>`<div${cls?` class="${cls}"`:''}><span>${a}</span><span>${b}</span></div>`;
 const dd=d=>Math.round((d-t0())/864e5);
 const ddTxt=n=>n===0?'오늘':n>0?'D-'+n:(-n)+'일 지남';
-const IC={sj:'M4 7h16v10H4zM8 12h8M12 9v6',cash:'M3 7h18v10H3zM7 12h.01M17 12h.01M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',rec:'M4 6h11M4 12h16M4 18h11M17 4l3 2-3 2M17 16l3 2-3 2',close:'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5',photo:'M4 8h3l2-3h6l2 3h3v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',req:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',exp:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',bud:'M4 20V10M10 20V4M16 20v-7M22 20H2',bid:'M4 21h16M6 17l9-9 3 3-9 9H6zM13 6l3-3 3 3-3 3',move:'M4 12h12M12 6l6 6-6 6M20 4v16',cert:'M6 3h12v14H6zM9 8h6M9 12h6M10 17l-1 4 3-2 3 2-1-4',late:'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',pay:'M9 8a3 3 0 1 0 0-.01M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 11h5M18.5 8.5v5',sev:'M5 21V9l7-5 7 5v12zM9 21v-6h6v6',fee:'M8 3h8v4H8zM5 7h14v14H5zM9 12h6M9 16h4',wht:'M4 4h16v16H4zM8 9h8M8 13h8M8 17h4M16 17h.01',misc:'M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6',prepaid:'M4 5h16v14H4zM4 10h16M8 15h3',wh:'M5 4h14v16H5zM8 8h8M8 12h8M8 16h6',audit:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4 4M8 11l2 2 3-3.5',ltmc:'M3 20h18M6 20V10l6-5 6 5v10M10 20v-5h4v5',sched:'M4 6h16v15H4zM4 10h16M9 3v4M15 3v4',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',consult:'M4 5h16v11H9l-5 4z',tenants:'M4 21V5h10v16M14 9h6v12M7 9h4M7 13h4M7 17h4',notice:'M4 9v6h4l6 4V5L8 9zM18 9a3 3 0 0 1 0 6',dun:'M12 8v5M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',moveout:'M14 4h6v16h-6M3 12h11M10 8l4 4-4 4',tax:'M4 6h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M8 17h6',checks:'M9 11l3 3 8-8M20 12v7H4V5h11',mfee:'M8 3h8v4H8zM5 7h14v14H5zM9 12h6M9 16h4',bkup:'M12 3v12M7 10l5 5 5-5M4 19h16',lock:'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',hand:'M4 12h6l2-2 2 2h6M8 8l-4 4 4 4M16 8l4 4-4 4'};
+const IC={sj:'M4 7h16v10H4zM8 12h8M12 9v6',cash:'M3 7h18v10H3zM7 12h.01M17 12h.01M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',rec:'M4 6h11M4 12h16M4 18h11M17 4l3 2-3 2M17 16l3 2-3 2',close:'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5',photo:'M4 8h3l2-3h6l2 3h3v11H4zM12 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',req:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5',exp:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',bud:'M4 20V10M10 20V4M16 20v-7M22 20H2',bid:'M4 21h16M6 17l9-9 3 3-9 9H6zM13 6l3-3 3 3-3 3',move:'M4 12h12M12 6l6 6-6 6M20 4v16',cert:'M6 3h12v14H6zM9 8h6M9 12h6M10 17l-1 4 3-2 3 2-1-4',late:'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',pay:'M9 8a3 3 0 1 0 0-.01M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 11h5M18.5 8.5v5',sev:'M5 21V9l7-5 7 5v12zM9 21v-6h6v6',fee:'M8 3h8v4H8zM5 7h14v14H5zM9 12h6M9 16h4',wht:'M4 4h16v16H4zM8 9h8M8 13h8M8 17h4M16 17h.01',misc:'M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6',prepaid:'M4 5h16v14H4zM4 10h16M8 15h3',wh:'M5 4h14v16H5zM8 8h8M8 12h8M8 16h6',audit:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4 4M8 11l2 2 3-3.5',ltmc:'M3 20h18M6 20V10l6-5 6 5v10M10 20v-5h4v5',sched:'M4 6h16v15H4zM4 10h16M9 3v4M15 3v4',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',consult:'M4 5h16v11H9l-5 4z',tenants:'M4 21V5h10v16M14 9h6v12M7 9h4M7 13h4M7 17h4',notice:'M4 9v6h4l6 4V5L8 9zM18 9a3 3 0 0 1 0 6',dun:'M12 8v5M12 17h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',moveout:'M14 4h6v16h-6M3 12h11M10 8l4 4-4 4',tax:'M4 6h16v15H4zM4 10h16M9 3v4M15 3v4M8 14h3M8 17h6',checks:'M9 11l3 3 8-8M20 12v7H4V5h11',mfee:'M8 3h8v4H8zM5 7h14v14H5zM9 12h6M9 16h4',bkup:'M12 3v12M7 10l5 5 5-5M4 19h16',lock:'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',hand:'M4 12h6l2-2 2 2h6M8 8l-4 4 4 4M16 8l4 4-4 4',check:'M8 3h8v4H8zM6 5H4v16h16V5h-2M8 14l3 3 5-6'};
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[k]||IC.sched}"/></svg>`;
 
 /* 홈 화면 */
@@ -2354,14 +2398,22 @@ const SETUP=[
  isAptH?{t:'예산 항목 채우기',d:'올해 관리비 예산을 넣어 두면 품의서를 쓸 때 남은 예산이 자동으로 보입니다.',act:'bud',done:()=>(ld(K('bud'),{rows:[]}).rows||[]).length>0}
        :{t:'법정 점검·계약 항목 넣기',d:'승강기·소방·전기 점검과 용역 계약 만기를 넣어 두면 첫 화면 왼쪽에 임박 알림이 뜹니다.',act:'checks',done:()=>typeof KS!=='undefined'&&KS.items.length>0},
  {t:'백업 파일 한 번 저장하기',d:'자료는 이 컴퓨터 브라우저에만 저장됩니다. 설정을 마치면 백업 파일을 저장해 두세요.',act:'bkup',done:()=>!!ld(P+'lastbackup','')}];
+const sl=document.createElement('div');sl.className='hm-panel hm-slp';sl.innerHTML='<div class="hm-ph"><b>남은 설정</b><span id="hm_sl_c"></span></div><ol class="hm-sl" id="hm_sl"></ol>';
+document.querySelector('.hm-l').prepend(sl);
 const su=document.createElement('div');su.id='setup';su.hidden=true;su.innerHTML='<div class="su-box" role="dialog" aria-modal="true" aria-labelledby="su_h"><div class="su-top"><b id="su_h">처음 설정</b><span id="su_cnt"></span></div><p class="su-lead">아래 순서대로 하면 바로 쓸 수 있습니다. 나중에 첫 화면의 [처음 설정]으로 다시 열 수 있습니다.</p><ol id="su_list"></ol><div class="su-foot"><button class="btn" id="su_later">나중에 하기</button><button class="btn p" id="su_close">닫기</button></div></div>';
 document.body.appendChild(su);
 function suDraw(){const n=SETUP.filter(x=>x.done()).length;$('su_cnt').textContent=`${n} / ${SETUP.length} 완료`;
   const cur=SETUP.findIndex(x=>!x.done());
   $('su_list').innerHTML=SETUP.map((x,i)=>{const d=x.done();return `<li class="${d?'ok':i===cur?'cur':''}"><span class="su-n">${d?'✓':i+1}</span><span class="su-tx"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span>${d?'<span class="su-done">완료</span>':`<button class="btn${i===cur?' p':''}" data-su="${i}">${x.act==='up'?'파일 올리기':'화면 열기'}</button>`}</li>`}).join('');
-  const b=$('hm_setup');if(b){b.hidden=n===SETUP.length;b.textContent=`처음 설정 ${n}/${SETUP.length}`}}
+  const b=$('hm_setup');if(b){b.hidden=n===SETUP.length;b.textContent=`처음 설정 ${n}/${SETUP.length}`}
+  const left=SETUP.map((x,i)=>({x,i})).filter(o=>!o.x.done());
+  sl.hidden=!left.length;
+  $('hm_sl_c').textContent=left.length?`${left.length}개 남음`:'';
+  $('hm_sl').innerHTML=left.map(({x,i},j)=>`<li class="${j===0?'cur':''}"><span class="su-n">${i+1}</span><span class="su-tx"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span><button class="btn${j===0?' p':''}" data-su="${i}">${x.act==='up'?'파일 올리기':'열기'}</button></li>`).join('');
+}
 function suOpen(){suDraw();su.hidden=false}
-$('su_list').addEventListener('click',e=>{const b=e.target.closest('[data-su]');if(!b)return;const x=SETUP[+b.dataset.su];su.hidden=true;if(x.act==='up'){location.hash='home';setTimeout(()=>$('hm_file').click(),60)}else location.hash=x.act});
+const suAct=e=>{const b=e.target.closest('[data-su]');if(!b)return;const x=SETUP[+b.dataset.su];su.hidden=true;if(x.act==='up'){location.hash='home';setTimeout(()=>$('hm_file').click(),60)}else location.hash=x.act};
+$('su_list').addEventListener('click',suAct);$('hm_sl').addEventListener('click',suAct);
 $('su_later').onclick=()=>{sv(K('setup-off'),1);su.hidden=true};$('su_close').onclick=()=>{su.hidden=true};
 su.addEventListener('click',e=>{if(e.target===su)su.hidden=true});
 {const hs=document.createElement('button');hs.id='hm_setup';hs.className='hm-setup';hs.type='button';hs.onclick=suOpen;$('hm_sum').before(hs)}
@@ -2653,6 +2705,75 @@ if(noMonth){
   ['input','change'].forEach(t=>document.addEventListener(t,e=>{const el=e.target;if(t==='change'&&el.matches&&el.matches('input[type=month]')){const f=fix(el.value);if(f!==el.value)el.value=f}},true));
 }
 ['rc_d'].forEach(id=>{const el=document.getElementById(id);if(el&&!el.value){el.value=ymd(t0());el.dispatchEvent(new Event('input',{bubbles:true}))}});
+}
+
+
+const CHECKCFG={"apt": [{"k": "common", "t": "공통 (아파트·센트럴타워 둘 다)", "items": [{"k": "common_01_bank_transactions", "a": "은행 거래내역 엑셀", "b": "인터넷뱅킹 → 거래내역 조회 → 엑셀 저장, 관리 통장 전부", "c": "시재 잔액 자동 입력, 통장 대사"}, {"k": "common_02_bank_balance_cert", "a": "은행 잔고증명서 양식", "b": "월말에 은행에서 받는 것", "c": "통장 대사 화면을 증명서 항목에 맞추기"}, {"k": "common_03_hometax_purchase", "a": "홈택스 매입 전자(세금)계산서 목록 엑셀", "b": "홈택스 → 전자(세금)계산서 → 목록조회 → 매입 → 엑셀", "c": "지출결의서 자동 작성, 거래처 등록"}, {"k": "common_04_hometax_sales", "a": "홈택스 매출 전자(세금)계산서 목록 엑셀", "b": "같은 메뉴 → 매출", "c": "부가세 집계, 잡수입 확인"}, {"k": "common_05_hometax_exempt", "a": "홈택스 계산서(면세) 목록 엑셀", "b": "같은 메뉴 → 계산서", "c": "면세 계산서 처리"}, {"k": "common_06_withholding_return", "a": "원천징수이행상황신고서 지난 신고분", "b": "홈택스 신고 내역 조회 (캡처나 출력물)", "c": "원천세 집계를 실제 신고서 칸 순서와 똑같이"}, {"k": "common_07_payroll", "a": "급여대장 엑셀", "b": "경리 프로그램 인사급여", "c": "4대보험 검산·원천세 집계 자동 입력"}, {"k": "common_08_insurance_bill", "a": "4대보험 고지 내역", "b": "4대사회보험 정보연계센터 / EDI", "c": "공제액 대조"}, {"k": "common_09_company_forms", "a": "회사(용역회사) 결재 양식: 품의서, 지출결의서, 인수인계서", "b": "용역회사", "c": "인쇄 모양을 회사 양식과 똑같이"}, {"k": "common_10_approval_line", "a": "결재 라인 (누가 어느 순서로 결재하는지)", "b": "소장님", "c": "결재란 기본값"}, {"k": "common_11_account_codes", "a": "계정과목 목록", "b": "경리 프로그램 계정과목 설정 화면", "c": "계정 선택지를 프로그램과 똑같이"}, {"k": "common_12_budget", "a": "올해 예산서", "b": "관리사무소 (아파트는 입대의 승인본)", "c": "예산 집행 자동 채우기"}, {"k": "common_13_petty_cash_rule", "a": "소액현금 운영 기준 (한도, 1건 상한)", "b": "규정 또는 소장님", "c": "경고 기준 맞추기"}, {"k": "common_14_contracts", "a": "용역·보험 계약 목록 (업체, 금액, 계약 기간)", "b": "계약서철", "c": "계약 만기 알림"}, {"k": "common_15_vendor_accounts", "a": "거래처 통장 사본 목록", "b": "거래처철", "c": "입금 계좌 자동 입력"}]}, {"k": "apt", "t": "아파트 (죽미마을휴튼9단지 · XpERP 등)", "items": [{"k": "apt_01_program_menu", "a": "관리비 프로그램 이름과 메뉴 화면 캡처", "b": "사무실 PC", "c": "안내 문구의 메뉴 경로를 실제와 똑같이"}, {"k": "apt_02_receipts", "a": "수납일보 / 수납 내역 엑셀", "b": "프로그램 수납 메뉴", "c": "시재 전산 잔액 자동 입력"}, {"k": "apt_03_unpaid", "a": "미납 내역 엑셀 (세대별 미납 개월·금액)", "b": "프로그램 미납 관리", "c": "독촉 문구 일괄, 연체료 자동"}, {"k": "apt_04_billing_summary", "a": "부과총괄표 (항목별 부과액, 전월 비교)", "b": "프로그램 부과 메뉴", "c": "월 마감 점검 자동"}, {"k": "apt_05_moveout_receipt", "a": "중간관리비(이사정산) 영수증 출력물", "b": "프로그램 이사정산", "c": "전출 정산 자동 채우기"}, {"k": "apt_06_trial_balance", "a": "시산표·합계잔액시산표", "b": "프로그램 회계", "c": "예산 집행, 결산 점검"}, {"k": "apt_07_bylaws", "a": "관리규약 (연체료 요율, 회의 수당, 잡수입 사용 조항)", "b": "관리사무소 / 공동주택관리정보시스템", "c": "요율·기준 자동 맞추기"}, {"k": "apt_08_ltm_plan", "a": "장기수선계획서 (수선비 총액, 계획기간, 타입별 공급면적)", "b": "관리사무소", "c": "장충금 산정 자동"}, {"k": "apt_09_complex_info", "a": "단지 기본 정보: 세대수, 동·호 목록, 타입별 면적, 난방 방식, 검침 방식", "b": "관리사무소", "c": "전출 정산·면세 판정 기본값"}, {"k": "apt_10_council_fee", "a": "입대의 회의 수당 지급 기준 (출석·직책 수당 금액)", "b": "관리규약 / 회의록", "c": "회의 수당 기본값"}, {"k": "apt_11_misc_income", "a": "잡수입 종류 (광고, 알뜰장, 중계기, 재활용 등)와 금액", "b": "관리사무소", "c": "잡수입 세금 점검"}, {"k": "apt_12_audit_report", "a": "지난 회계감사 보고서 지적사항", "b": "관리사무소", "c": "감사 준비 체크리스트 보강"}, {"k": "apt_13_inspections", "a": "법정 점검 목록 (승강기, 소방, 전기, 저수조, 가스 등)과 최근 실시일", "b": "시설 담당", "c": "점검 알림"}]}], "kic": [{"k": "common", "t": "공통 (아파트·센트럴타워 둘 다)", "items": [{"k": "common_01_bank_transactions", "a": "은행 거래내역 엑셀", "b": "인터넷뱅킹 → 거래내역 조회 → 엑셀 저장, 관리 통장 전부", "c": "시재 잔액 자동 입력, 통장 대사"}, {"k": "common_02_bank_balance_cert", "a": "은행 잔고증명서 양식", "b": "월말에 은행에서 받는 것", "c": "통장 대사 화면을 증명서 항목에 맞추기"}, {"k": "common_03_hometax_purchase", "a": "홈택스 매입 전자(세금)계산서 목록 엑셀", "b": "홈택스 → 전자(세금)계산서 → 목록조회 → 매입 → 엑셀", "c": "지출결의서 자동 작성, 거래처 등록"}, {"k": "common_04_hometax_sales", "a": "홈택스 매출 전자(세금)계산서 목록 엑셀", "b": "같은 메뉴 → 매출", "c": "부가세 집계, 잡수입 확인"}, {"k": "common_05_hometax_exempt", "a": "홈택스 계산서(면세) 목록 엑셀", "b": "같은 메뉴 → 계산서", "c": "면세 계산서 처리"}, {"k": "common_06_withholding_return", "a": "원천징수이행상황신고서 지난 신고분", "b": "홈택스 신고 내역 조회 (캡처나 출력물)", "c": "원천세 집계를 실제 신고서 칸 순서와 똑같이"}, {"k": "common_07_payroll", "a": "급여대장 엑셀", "b": "경리 프로그램 인사급여", "c": "4대보험 검산·원천세 집계 자동 입력"}, {"k": "common_08_insurance_bill", "a": "4대보험 고지 내역", "b": "4대사회보험 정보연계센터 / EDI", "c": "공제액 대조"}, {"k": "common_09_company_forms", "a": "회사(용역회사) 결재 양식: 품의서, 지출결의서, 인수인계서", "b": "용역회사", "c": "인쇄 모양을 회사 양식과 똑같이"}, {"k": "common_10_approval_line", "a": "결재 라인 (누가 어느 순서로 결재하는지)", "b": "소장님", "c": "결재란 기본값"}, {"k": "common_11_account_codes", "a": "계정과목 목록", "b": "경리 프로그램 계정과목 설정 화면", "c": "계정 선택지를 프로그램과 똑같이"}, {"k": "common_12_budget", "a": "올해 예산서", "b": "관리사무소 (아파트는 입대의 승인본)", "c": "예산 집행 자동 채우기"}, {"k": "common_13_petty_cash_rule", "a": "소액현금 운영 기준 (한도, 1건 상한)", "b": "규정 또는 소장님", "c": "경고 기준 맞추기"}, {"k": "common_14_contracts", "a": "용역·보험 계약 목록 (업체, 금액, 계약 기간)", "b": "계약서철", "c": "계약 만기 알림"}, {"k": "common_15_vendor_accounts", "a": "거래처 통장 사본 목록", "b": "거래처철", "c": "입금 계좌 자동 입력"}]}, {"k": "kic", "t": "센트럴타워 (평택지제 · XpBiz)", "items": [{"k": "kic_01_xpbiz_menu", "a": "XpBiz 메뉴 화면 캡처 (부과, 수납, 미납, 회계, 인사급여)", "b": "사무실 PC", "c": "메뉴 경로 맞추기"}, {"k": "kic_02_receipts", "a": "XpBiz 수납 내역 엑셀", "b": "수납 메뉴", "c": "시재 자동 입력"}, {"k": "kic_03_unpaid", "a": "XpBiz 미납 내역 엑셀 (호실, 업체, 개월, 금액)", "b": "미납 메뉴", "c": "독촉 문구 일괄, 연체료 자동"}, {"k": "kic_04_billing_rates", "a": "XpBiz 부과 내역 / 관리비 단가표", "b": "부과 메뉴", "c": "예상 관리비 단가 자동, 월 마감 점검"}, {"k": "kic_05_tenants", "a": "입주사 명부 엑셀 (호실, 소유자, 입주사, 업종, 연락처)", "b": "관리사무소", "c": "명부 일괄 등록"}, {"k": "kic_06_tax_invoices_issued", "a": "세금계산서 발행 내역 (입주사에 발행한 것)", "b": "XpBiz 또는 홈택스 매출", "c": "부가세 집계"}, {"k": "kic_07_bylaws", "a": "관리단 규약 (연체료 요율, 위원 수당)", "b": "관리사무소", "c": "기준 맞추기"}, {"k": "kic_08_biz_registration", "a": "관리단 사업자등록증 (과세·면세 여부)", "b": "관리사무소", "c": "세무 일정 자동 선별"}, {"k": "kic_09_allowed_industries", "a": "산업단지관리공단 입주 가능 업종 최신 목록", "b": "공단 홈페이지·공문", "c": "업종 검색 최신화"}, {"k": "kic_10_inspections", "a": "법정 점검·용역 계약 목록", "b": "시설 담당", "c": "점검·계약 알림"}]}]};
+/* ===== 자료 체크리스트 · 파일 모아 보내기 ===== */
+{
+const CKG=CHECKCFG[HOMECFG.key],TOOL=HOMECFG.file,CKK=HOMECFG.key+'-bk-check';
+const ALLI=CKG.flatMap(g=>g.items);
+let CKS=ld(CKK,{}),MEM=[],DBH=null;
+const fmtB=n=>n>=1048576?(n/1048576).toFixed(1)+'MB':Math.max(1,Math.round(n/1024))+'KB';
+const today8=()=>ymd(t0()).replace(/-/g,'');
+function idb(){if(DBH)return Promise.resolve(DBH);return new Promise((res,rej)=>{try{const r=indexedDB.open('office-check-'+HOMECFG.key,1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>{DBH=r.result;res(DBH)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function fAll(){try{const d=await idb();return await new Promise((res,rej)=>{const q=d.transaction('f').objectStore('f').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error)})}catch(_){return MEM}}
+async function fPut(rec){try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(rec);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(_){MEM.push(rec)}}
+async function fDel(id){try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction('f','readwrite');t.objectStore('f').delete(id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(_){MEM=MEM.filter(x=>x.id!==id)}}
+async function shrink(file){
+  if(!/^image\/(jpeg|png|webp|heic|heif)/.test(file.type)||file.size<2500000)return file;
+  try{const img=await createImageBitmap(file);const m=2600,s=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));return b&&b.size<file.size?new File([b],file.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):file}catch(_){return file}}
+let FILES=[];
+async function ckLoad(){FILES=await fAll();ckDraw()}
+function ckState(){const by={};FILES.forEach(f=>(by[f.k]=by[f.k]||[]).push(f));const done=ALLI.filter(i=>(by[i.k]||[]).length||CKS[i.k]).length;return{by,done,total:ALLI.length}}
+function ckDraw(){
+  const {by,done,total}=ckState();
+  $('ck_pct').textContent=`${done} / ${total} (${Math.round(done/total*100)}%)`;$('ck_bar').style.width=(done/total*100)+'%';
+  $('ck_list').innerHTML=CKG.map(g=>{const its=g.items;const gd=its.filter(i=>(by[i.k]||[]).length||CKS[i.k]).length;
+    return `<section class="ck-sec"><div class="ck-sh"><b>${esc(g.t)}</b><span>${gd} / ${its.length}</span></div><ul>`+its.map(i=>{const fs=by[i.k]||[];const on=fs.length>0||!!CKS[i.k];
+      return `<li class="${on?'on':''}" data-k="${i.k}"><button class="ck-box" data-ckt="${i.k}" aria-label="받음 표시" aria-pressed="${on}">${on?'✓':''}</button><div class="ck-tx"><b>${esc(i.a)}</b><span class="ck-meta"><span><em>받는 곳</em>${esc(i.b)}</span><span><em>되는 일</em>${esc(i.c)}</span></span>`+
+      (fs.length?`<div class="ck-files">${fs.map(f=>`<span class="ck-f">${esc(f.name)} <small>${fmtB(f.size)}</small><button data-fdel="${f.id}" aria-label="빼기">×</button></span>`).join('')}</div>`:'')+
+      (CKS[i.k]&&!fs.length?'<small class="ck-note">파일 없이 받음으로 표시함</small>':'')+
+      `</div><label class="ck-up"><input type="file" multiple hidden data-up="${i.k}" accept="image/*,.xls,.xlsx,.csv,.pdf,.hwp,.hwpx,.doc,.docx,.txt">사진·파일 올리기</label></li>`}).join('')+'</ul></section>'}).join('');
+  const sz=FILES.reduce((a,f)=>a+f.size,0);
+  $('ck_info').textContent=FILES.length?`올린 파일 ${FILES.length}개 · ${fmtB(sz)}`:'아직 올린 파일이 없습니다';
+  $('ck_zip').disabled=!FILES.length;
+  $('ck_warn').innerHTML=sz>290*1048576?'<div class="alert">카카오톡은 한 번에 300MB까지 보낼 수 있습니다. 큰 파일을 빼거나 두 번에 나눠 보내세요.</div>':'';
+  const hb=$('hm_ck');if(hb)hb.textContent=`자료 체크리스트 ${done}/${total}`;
+}
+document.addEventListener('change',async e=>{const inp=e.target.closest('[data-up]');if(!inp||!inp.files.length)return;const k=inp.dataset.up;const fs=[...inp.files];inp.value='';
+  say(`파일 ${fs.length}개를 넣는 중입니다`);
+  for(const f0 of fs){const f=await shrink(f0);await fPut({id:k+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),k,name:f0.name,type:f.type||'',blob:f,size:f.size,at:new Date().toISOString()})}
+  await ckLoad();say(`파일 ${fs.length}개를 넣었습니다`)});
+$('ck_list').addEventListener('click',async e=>{
+  const d=e.target.closest('[data-fdel]');if(d){await fDel(d.dataset.fdel);await ckLoad();return}
+  const t=e.target.closest('[data-ckt]');if(t){const k=t.dataset.ckt;const has=FILES.some(f=>f.k===k);if(has){say('파일이 있는 항목입니다. 파일을 빼면 체크가 풀립니다');return}CKS[k]=!CKS[k];if(!CKS[k])delete CKS[k];sv(CKK,CKS);ckDraw()}});
+const HIDE=$('ck_hide');HIDE.onclick=()=>{const on=HIDE.getAttribute('aria-pressed')!=='true';HIDE.setAttribute('aria-pressed',on);$('ck_list').classList.toggle('hide-on',on)};
+let zipP=null;function loadZip(){if(window.JSZip)return Promise.resolve(window.JSZip);if(!zipP)zipP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>window.JSZip?res(window.JSZip):rej(new Error('load'));s.onerror=()=>{zipP=null;rej(new Error('load'))};document.head.appendChild(s)});return zipP}
+async function makeZip(){
+  const Z=await loadZip();const zip=new Z();const root=`office_data_${TOOL}_${today8()}`;const {by,done,total}=ckState();
+  const ext=f=>{const m=f.name.match(/\.([A-Za-z0-9]{1,6})$/);if(m)return m[1].toLowerCase();return/jpeg/.test(f.type)?'jpg':/png/.test(f.type)?'png':'bin'};
+  let txt=`[자료 체크리스트] ${HOMECFG.org}\n보낸 날: ${ymd(t0())}\n받은 항목: ${done} / ${total}\n\n`;
+  CKG.forEach(g=>{txt+=`■ ${g.t}\n`;g.items.forEach(i=>{const fs=by[i.k]||[];txt+=`[${fs.length||CKS[i.k]?'O':' '}] ${i.a}  →  폴더 ${i.k}\n`;fs.forEach((f,n)=>{const nm=`${i.k}_${String(n+1).padStart(2,'0')}.${ext(f)}`;zip.file(`${root}/${i.k}/${nm}`,f.blob);txt+=`      ${nm}  (원래 이름: ${f.name})\n`});if(CKS[i.k]&&!fs.length)txt+='      파일 없이 받음으로 표시\n'});txt+='\n'});
+  txt+='■ 아직 못 받은 항목\n'+ALLI.filter(i=>!(by[i.k]||[]).length&&!CKS[i.k]).map(i=>'- '+i.a).join('\n')+'\n';
+  zip.file(`${root}/checklist_${today8()}.txt`,'\ufeff'+txt);
+  const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},m=>{$('ck_msg').innerHTML=`<div class="okm">묶는 중 ${Math.round(m.percent)}%</div>`});
+  return{blob,name:root+'.zip'};
+}
+$('ck_zip').onclick=async()=>{
+  $('ck_zip').disabled=true;
+  try{const {blob,name}=await makeZip();const file=new File([blob],name,{type:'application/zip'});
+    let shared=false;
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});shared=true}catch(err){if(err&&err.name==='AbortError'){$('ck_msg').innerHTML='<div class="okm">공유를 취소했습니다. 다시 누르면 됩니다.</div>';return}}}
+    if(!shared){let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(_){}
+      if(dl){await dl.save({filename:name,data:blob})}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}}
+    $('ck_msg').innerHTML=`<div class="okm"><b>${esc(name)}</b> (${fmtB(blob.size)}) ${shared?'를 공유했습니다.':'를 저장했습니다. 카카오톡 PC에서 이 파일을 보내세요.'}</div>`;
+    sv(CKK+'-sent',ymd(t0()));
+  }catch(e){$('ck_msg').innerHTML=`<div class="alert">${e&&e.message==='load'?'파일 묶는 도구를 불러오지 못했습니다. 인터넷 연결을 확인하세요.':'파일을 묶지 못했습니다. 다시 시도하세요.'}</div>`}
+  finally{$('ck_zip').disabled=!FILES.length}};
+{const b=document.createElement('button');b.id='hm_ck';b.className='hm-setup';b.type='button';b.onclick=()=>{location.hash='check'};const hs=$('hm_setup');hs.after(b)}
+ckLoad();
 }
 
 drawSearch();show(location.hash.slice(1));
