@@ -2738,7 +2738,6 @@ function ckDraw(){
       `</div><label class="ck-up"><input type="file" multiple hidden data-up="${i.k}" accept="image/*,.xls,.xlsx,.csv,.pdf,.hwp,.hwpx,.doc,.docx,.txt">사진·파일 올리기</label></li>`}).join('')+'</ul></section>'}).join('');
   const sz=FILES.reduce((a,f)=>a+f.size,0);
   $('ck_info').textContent=FILES.length?`올린 파일 ${FILES.length}개 · ${fmtB(sz)}`:'아직 올린 파일이 없습니다';
-  $('ck_zip').disabled=!FILES.length;
   $('ck_warn').innerHTML=sz>290*1048576?'<div class="alert">카카오톡은 한 번에 300MB까지 보낼 수 있습니다. 큰 파일을 빼거나 두 번에 나눠 보내세요.</div>':'';
   const hb=$('hm_ck');if(hb)hb.textContent=`자료 체크리스트 ${done}/${total}`;
 }
@@ -2762,16 +2761,17 @@ async function makeZip(){
   return{blob,name:root+'.zip'};
 }
 $('ck_zip').onclick=async()=>{
-  $('ck_zip').disabled=true;
+  if(!FILES.length&&!Object.keys(CKS).length){$('ck_msg').innerHTML='<div class="alert">아직 올린 파일이 없습니다. 각 항목 오른쪽의 [사진·파일 올리기]로 먼저 올리세요.</div>';$('ck_msg').scrollIntoView({block:"nearest"});return}
+  $('ck_zip').disabled=true;$('ck_msg').innerHTML='<div class="okm">파일을 묶는 중입니다.</div>';
   try{const {blob,name}=await makeZip();const file=new File([blob],name,{type:'application/zip'});
     let shared=false;
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});shared=true}catch(err){if(err&&err.name==='AbortError'){$('ck_msg').innerHTML='<div class="okm">공유를 취소했습니다. 다시 누르면 됩니다.</div>';return}}}
     if(!shared){let dl=null;try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(_){}
       if(dl){await dl.save({filename:name,data:blob})}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}}
-    $('ck_msg').innerHTML=`<div class="okm"><b>${esc(name)}</b> (${fmtB(blob.size)}) ${shared?'를 공유했습니다.':'를 저장했습니다. 카카오톡 PC에서 이 파일을 보내세요.'}</div>`;
+    $('ck_msg').innerHTML=`<div class="okm"><b>${esc(name)}</b> (${fmtB(blob.size)}) ${shared?'를 공유했습니다.':'를 저장했습니다(다운로드 폴더). 카카오톡 PC 대화방에 이 파일을 끌어다 놓으면 보내집니다.'}${FILES.length?'':' 올린 파일 없이 체크 목록만 들어 있습니다.'}</div>`;
     sv(CKK+'-sent',ymd(t0()));
   }catch(e){$('ck_msg').innerHTML=`<div class="alert">${e&&e.message==='load'?'파일 묶는 도구를 불러오지 못했습니다. 인터넷 연결을 확인하세요.':'파일을 묶지 못했습니다. 다시 시도하세요.'}</div>`}
-  finally{$('ck_zip').disabled=!FILES.length}};
+  finally{$('ck_zip').disabled=false;$('ck_msg').scrollIntoView({block:'nearest'})}};
 {const b=document.createElement('button');b.id='hm_ck';b.className='hm-setup';b.type='button';b.onclick=()=>{location.hash='check'};const hs=$('hm_setup');hs.after(b)}
 ckLoad();
 }
